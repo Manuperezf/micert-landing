@@ -630,6 +630,47 @@ textarea.input {
   align-items: center;
 }
 
+.lineItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lineDetailToggle {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  padding: 2px 0 6px;
+  border: 0;
+  background: none;
+  font-family: var(--sans);
+  font-size: 13px;
+  text-align: left;
+  color: var(--azul);
+  cursor: pointer;
+}
+
+.lineDetailText {
+  overflow: hidden;
+  min-width: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--muted);
+}
+
+.lineDetailEdit {
+  flex: none;
+  color: var(--azul);
+}
+
+.lineDetail {
+  margin: 2px 0 8px;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--bone);
+}
+
 .lineHead {
   font-size: 13px;
   color: var(--muted);

@@ -15,6 +15,7 @@ import {
   formatRutInput,
   formatThousands,
   rutProblem,
+  lineDetail,
   newLine,
   parseISODate,
   quoteFileName,
@@ -53,10 +54,6 @@ const EXAMPLE_QUOTE: Partial<QuoteData> = {
   clienteMail: "mjfuentes@losrobles.cl",
   descuento: "10",
   iva: "exento",
-  modalidad: "Presencial",
-  horas: "8",
-  lugar: "Instalaciones del cliente, Santiago",
-  fecha: "Por confirmar",
   sence: "1238012345",
   incluye: "Manual de bolsillo para autoaprendizaje\nAcceso a plataforma con material y evaluaciones\nCertificado digital con QR verificable",
 };
@@ -195,6 +192,9 @@ export default function Cotizador() {
   const [openDesign, setOpenDesign] = useState(true);
   const [view, setView] = useState<"editar" | "ver">("editar");
   const [confirmNew, setConfirmNew] = useState(false);
+  const [openLines, setOpenLines] = useState<string[]>([]);
+  const toggleLine = (id: string) =>
+    setOpenLines((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   const toolRef = useRef<HTMLDivElement>(null);
 
   // Datos del OTEC guardados en este navegador.
@@ -442,7 +442,15 @@ export default function Cotizador() {
       ...EXAMPLE_QUOTE,
       ...(prev.otec.trim() ? {} : EXAMPLE_OTEC),
       lineas: [
-        newLine({ concepto: "Soporte Vital Básico (RCP y DEA)", cantidad: "20", valor: "60000" }),
+        newLine({
+          concepto: "Soporte Vital Básico (RCP y DEA)",
+          cantidad: "20",
+          valor: "60000",
+          modalidad: "Presencial",
+          horas: "8",
+          lugar: "Instalaciones del cliente, Santiago",
+          fecha: "Por confirmar",
+        }),
         newLine({ concepto: "Coffee break", cantidad: "20", valor: "3500" }),
       ],
     }));
@@ -825,43 +833,117 @@ export default function Cotizador() {
             <span>Valor unitario</span>
             <span />
           </div>
-          {data.lineas.map((l, i) => (
-            <div key={l.id} className={styles.lineGrid}>
-              <input
-                className={styles.input}
-                aria-label={`Concepto de la línea ${i + 1}`}
-                placeholder={i === 0 ? "Ej: Curso de primeros auxilios" : "Ej: Coffee break"}
-                value={l.concepto}
-                onChange={(e) => updateLine(l.id, { concepto: e.target.value })}
-              />
-              <input
-                className={styles.input}
-                aria-label={`Cantidad de la línea ${i + 1}`}
-                inputMode="numeric"
-                value={l.cantidad}
-                onChange={(e) => updateLine(l.id, { cantidad: e.target.value.replace(/\D/g, "") })}
-              />
-              <input
-                className={styles.input}
-                aria-label={`Valor unitario de la línea ${i + 1}`}
-                inputMode="numeric"
-                placeholder="$"
-                value={formatThousands(l.valor)}
-                onChange={(e) => updateLine(l.id, { valor: e.target.value.replace(/\D/g, "") })}
-              />
-              <button
-                type="button"
-                className={styles.iconBtn}
-                aria-label={`Eliminar la línea ${i + 1}`}
-                disabled={data.lineas.length === 1}
-                onClick={() => removeLine(l.id)}
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-                  <path d="M6 6l12 12M18 6L6 18" />
-                </svg>
-              </button>
-            </div>
-          ))}
+          {data.lineas.map((l, i) => {
+            const detalle = lineDetail(l);
+            const open = openLines.includes(l.id);
+            return (
+              <div key={l.id} className={styles.lineItem}>
+              <div className={styles.lineGrid}>
+                <input
+                  className={styles.input}
+                  aria-label={`Concepto de la línea ${i + 1}`}
+                  placeholder={i === 0 ? "Ej: Curso de primeros auxilios" : "Ej: Coffee break"}
+                  value={l.concepto}
+                  onChange={(e) => updateLine(l.id, { concepto: e.target.value })}
+                />
+                <input
+                  className={styles.input}
+                  aria-label={`Cantidad de la línea ${i + 1}`}
+                  inputMode="numeric"
+                  value={l.cantidad}
+                  onChange={(e) => updateLine(l.id, { cantidad: e.target.value.replace(/\D/g, "") })}
+                />
+                <input
+                  className={styles.input}
+                  aria-label={`Valor unitario de la línea ${i + 1}`}
+                  inputMode="numeric"
+                  placeholder="$"
+                  value={formatThousands(l.valor)}
+                  onChange={(e) => updateLine(l.id, { valor: e.target.value.replace(/\D/g, "") })}
+                />
+                <button
+                  type="button"
+                  className={styles.iconBtn}
+                  aria-label={`Eliminar la línea ${i + 1}`}
+                  disabled={data.lineas.length === 1}
+                  onClick={() => removeLine(l.id)}
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                  </svg>
+                </button>
+              </div>
+                {open ? (
+                  <div className={`${styles.lineDetail} ${styles.grid2}`} id={`detalle-${l.id}`}>
+                    <Field label="Modalidad">
+                      <select
+                        className={styles.input}
+                        value={l.modalidad}
+                        onChange={(e) => updateLine(l.id, { modalidad: e.target.value })}
+                      >
+                        <option value="">Sin indicar</option>
+                        {MODALIDADES.map((m) => (
+                          <option key={m}>{m}</option>
+                        ))}
+                      </select>
+                    </Field>
+                    <Field label="Horas">
+                      <input
+                        className={styles.input}
+                        inputMode="numeric"
+                        value={l.horas}
+                        onChange={(e) => updateLine(l.id, { horas: e.target.value.replace(/\D/g, "").slice(0, 4) })}
+                      />
+                    </Field>
+                    <Field label="Lugar">
+                      <input
+                        className={styles.input}
+                        placeholder="Ej: Instalaciones del cliente"
+                        value={l.lugar}
+                        onChange={(e) => updateLine(l.id, { lugar: e.target.value })}
+                      />
+                    </Field>
+                    <Field label="Fecha">
+                      <input
+                        className={styles.input}
+                        placeholder="Ej: Por confirmar"
+                        value={l.fecha}
+                        onChange={(e) => updateLine(l.id, { fecha: e.target.value })}
+                      />
+                    </Field>
+                    <Field label="Descripción" className={styles.full}>
+                      <input
+                        className={styles.input}
+                        placeholder="Ej: Incluye manual y certificado"
+                        value={l.descripcion}
+                        onChange={(e) => updateLine(l.id, { descripcion: e.target.value })}
+                      />
+                    </Field>
+                    <button type="button" className={`${styles.textBtn} ${styles.full}`} onClick={() => toggleLine(l.id)}>
+                      Listo
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    className={styles.lineDetailToggle}
+                    aria-expanded={false}
+                    aria-controls={`detalle-${l.id}`}
+                    onClick={() => toggleLine(l.id)}
+                  >
+                    {detalle ? (
+                      <>
+                        <span className={styles.lineDetailText}>{detalle}</span>
+                        <span className={styles.lineDetailEdit}>Editar</span>
+                      </>
+                    ) : (
+                      <span>+ Detalle (modalidad, horas, lugar, fecha)</span>
+                    )}
+                  </button>
+                )}
+              </div>
+            );
+          })}
           <button
             type="button"
             className={styles.textBtn}
@@ -893,27 +975,11 @@ export default function Cotizador() {
           <summary>
             <span>Más detalles</span>
             <span className={styles.summaryHint}>
-              Modalidad, SENCE, pago, notas
+              SENCE, pago, notas, firma
               <Chevron />
             </span>
           </summary>
           <div className={`${styles.detailsBody} ${styles.grid2}`}>
-            <Field label="Modalidad">
-              <select className={styles.input} {...bind("modalidad")}>
-                {MODALIDADES.map((m) => (
-                  <option key={m}>{m}</option>
-                ))}
-              </select>
-            </Field>
-            <Field label="Horas">
-              <input className={styles.input} inputMode="numeric" {...bind("horas")} />
-            </Field>
-            <Field label="Lugar">
-              <input className={styles.input} placeholder="Ej: Instalaciones del cliente" {...bind("lugar")} />
-            </Field>
-            <Field label="Fecha del curso">
-              <input className={styles.input} placeholder="Ej: Por confirmar" {...bind("fecha")} />
-            </Field>
             <Field label="Código SENCE" className={styles.full}>
               <input className={styles.input} inputMode="numeric" placeholder="Opcional" {...bind("sence")} />
             </Field>

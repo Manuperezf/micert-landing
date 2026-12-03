@@ -226,11 +226,11 @@ export default function QuotePreview({ data }: { data: QuoteData }) {
                 <span style={{ textAlign: "right" }}>Total</span>
               </div>
               {lineas ? (
-                lineas.map((l, i) => (
+                lineas.map((l) => (
                   <div key={l.id} style={{ ...tableCols, padding: "11px 0", borderBottom: `1px solid ${LINE}` }}>
                     <span style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
                       <Ph value={l.concepto} placeholder="Concepto" style={{ fontWeight: 600 }} />
-                      {i === 0 && c.detalleCurso ? <span style={muted}>{c.detalleCurso}</span> : null}
+                      {l.detalle ? <span style={muted}>{l.detalle}</span> : null}
                     </span>
                     <span style={{ textAlign: "right" }}>{l.cantidad}</span>
                     <span style={{ textAlign: "right" }}>{formatCLP(l.unitario)}</span>

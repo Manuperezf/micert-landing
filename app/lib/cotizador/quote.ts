@@ -11,6 +11,12 @@ export type QuoteLine = {
   concepto: string;
   cantidad: string;
   valor: string;
+  /** Detalle opcional de la línea, que se muestra bajo el concepto. */
+  modalidad: string;
+  horas: string;
+  lugar: string;
+  fecha: string;
+  descripcion: string;
 };
 
 export type QuoteLogo = {
@@ -39,10 +45,6 @@ export type QuoteData = {
   lineas: QuoteLine[];
   descuento: string;
   iva: Iva;
-  modalidad: string;
-  horas: string;
-  lugar: string;
-  fecha: string;
   sence: string;
   pago: string;
   incluye: string;
@@ -84,7 +86,32 @@ const MESES = [
 let lineSeq = 0;
 export function newLine(partial: Partial<QuoteLine> = {}): QuoteLine {
   lineSeq += 1;
-  return { id: `l${Date.now().toString(36)}${lineSeq}`, concepto: "", cantidad: "1", valor: "", ...partial };
+  return {
+    id: `l${Date.now().toString(36)}${lineSeq}`,
+    concepto: "",
+    cantidad: "1",
+    valor: "",
+    modalidad: "",
+    horas: "",
+    lugar: "",
+    fecha: "",
+    descripcion: "",
+    ...partial,
+  };
+}
+
+/** Texto del detalle de una línea: modalidad · horas · lugar · fecha · descripción. */
+export function lineDetail(l: Pick<QuoteLine, "modalidad" | "horas" | "lugar" | "fecha" | "descripcion">): string {
+  const horas = toInt(l.horas ?? "");
+  return [
+    (l.modalidad ?? "").trim(),
+    horas ? `${horas} ${horas === 1 ? "hora" : "horas"}` : "",
+    (l.lugar ?? "").trim(),
+    (l.fecha ?? "").trim(),
+    (l.descripcion ?? "").trim(),
+  ]
+    .filter(Boolean)
+    .join(" · ");
 }
 
 /** Fecha de hoy en Chile, en formato AAAA-MM-DD. */
@@ -120,10 +147,6 @@ export function emptyQuote(): QuoteData {
     lineas: [newLine()],
     descuento: "",
     iva: "exento",
-    modalidad: MODALIDADES[0],
-    horas: "",
-    lugar: "",
-    fecha: "",
     sence: "",
     pago: FORMAS_DE_PAGO[0],
     incluye: "",
@@ -244,6 +267,7 @@ export type ComputedLine = {
   cantidad: number;
   unitario: number;
   total: number;
+  detalle: string;
 };
 
 export type ComputedQuote = {
@@ -257,7 +281,6 @@ export type ComputedQuote = {
   afecto: boolean;
   emisionTxt: string;
   venceTxt: string;
-  detalleCurso: string;
   incluye: string[];
   iniciales: string;
   hasNumero: boolean;
@@ -273,7 +296,14 @@ export function computeQuote(d: QuoteData): ComputedQuote {
     .map((l) => {
       const cantidad = toInt(l.cantidad);
       const unitario = toInt(l.valor);
-      return { id: l.id, concepto: l.concepto.trim(), cantidad, unitario, total: cantidad * unitario };
+      return {
+        id: l.id,
+        concepto: l.concepto.trim(),
+        cantidad,
+        unitario,
+        total: cantidad * unitario,
+        detalle: lineDetail(l),
+      };
     });
   const subtotal = lineas.reduce((acc, l) => acc + l.total, 0);
   const descuentoPct = Math.min(100, toInt(d.descuento));
@@ -289,16 +319,6 @@ export function computeQuote(d: QuoteData): ComputedQuote {
   } else if (emision) {
     vence = new Date(emision.getFullYear(), emision.getMonth(), emision.getDate() + Number(d.validez));
   }
-
-  const horas = toInt(d.horas);
-  const detalleCurso = [
-    d.modalidad,
-    horas ? `${horas} ${horas === 1 ? "hora" : "horas"}` : "",
-    d.lugar.trim(),
-    d.fecha.trim(),
-  ]
-    .filter(Boolean)
-    .join(" · ");
 
   const words = d.otec
     .replace(/\b(SpA|Ltda\.?|S\.A\.|EIRL|Limitada)\b/gi, "")
@@ -318,7 +338,6 @@ export function computeQuote(d: QuoteData): ComputedQuote {
     afecto,
     emisionTxt: formatLongDate(emision),
     venceTxt: formatLongDate(vence),
-    detalleCurso,
     incluye: d.incluye.split("\n").map((s) => s.trim()).filter(Boolean),
     iniciales,
     hasNumero: d.numero.trim() !== "",
