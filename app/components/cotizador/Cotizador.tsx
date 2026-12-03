@@ -16,12 +16,15 @@ import {
   formatThousands,
   isValidRut,
   newLine,
+  parseISODate,
   quoteFileName,
+  todayISO,
   type Plantilla,
   type QuoteData,
   type QuoteLine,
   type QuoteLogo,
 } from "../../lib/cotizador/quote";
+import DatePicker from "./DatePicker";
 import QuotePreview from "./QuotePreview";
 import styles from "./cotizador.module.css";
 
@@ -103,6 +106,19 @@ function Field({
       {children}
       {error ? <span className={styles.error}>{error}</span> : null}
     </label>
+  );
+}
+
+/** Para controles que no son input (el selector de fecha): un label envolvente
+ * reenviaría al botón los clics dentro del calendario. */
+function FieldBox({ id, label, children, className }: { id: string; label: string; children: ReactNode; className?: string }) {
+  return (
+    <div className={`${styles.field} ${className ?? ""}`}>
+      <span className={styles.fieldLabel} id={id}>
+        {label}
+      </span>
+      {children}
+    </div>
   );
 }
 
@@ -684,21 +700,46 @@ export default function Cotizador() {
           <Field label="N° de cotización">
             <input className={styles.input} placeholder="Opcional" {...bind("numero")} />
           </Field>
-          <Field label="Fecha de emisión">
-            <input className={styles.input} type="date" {...bind("emision")} />
-          </Field>
+          <FieldBox id="lbl-emision" label="Fecha de emisión" className={styles.emisionField}>
+            <DatePicker
+              aria-labelledby="lbl-emision"
+              value={data.emision}
+              onChange={(v) => set("emision", v || todayISO())}
+              allowClear={false}
+            />
+          </FieldBox>
           <Field label="Válida por">
-            <select className={styles.input} {...bind("validez")}>
+            <select
+              className={styles.input}
+              value={data.validez}
+              onChange={(e) => {
+                const next = e.target.value as QuoteData["validez"];
+                setData((prev) => {
+                  if (next !== "exacta" || prev.vence) return { ...prev, validez: next };
+                  // Parte desde la fecha que ya se estaba mostrando.
+                  const base = parseISODate(prev.emision) ?? new Date();
+                  const dias = prev.validez === "exacta" ? 30 : Number(prev.validez);
+                  const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + dias);
+                  const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+                  return { ...prev, validez: next, vence: iso };
+                });
+              }}
+            >
               <option value="15">15 días</option>
               <option value="30">30 días</option>
               <option value="60">60 días</option>
-              <option value="exacta">Hasta una fecha</option>
+              <option value="exacta">Otra fecha</option>
             </select>
           </Field>
           {data.validez === "exacta" ? (
-            <Field label="Válida hasta" className={styles.full}>
-              <input className={styles.input} type="date" min={data.emision} {...bind("vence")} />
-            </Field>
+            <FieldBox id="lbl-vence" label="Válida hasta" className={styles.full}>
+              <DatePicker
+                aria-labelledby="lbl-vence"
+                value={data.vence}
+                onChange={(v) => set("vence", v)}
+                min={data.emision}
+              />
+            </FieldBox>
           ) : null}
         </div>
 
