@@ -1,0 +1,304 @@
+/* Selector de fecha: misma estructura y medidas que el de la app de MiCert. */
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: #fff;
+  font-family: var(--sans);
+  font-size: 14px;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 150ms ease;
+}
+
+.trigger:hover {
+  border-color: var(--faint);
+}
+
+.trigger:focus-visible,
+.triggerOpen {
+  outline: 2px solid var(--azul);
+  outline-offset: 1px;
+  border-color: var(--azul);
+}
+
+.triggerIcon {
+  flex: none;
+  color: var(--faint);
+}
+
+.triggerValue,
+.triggerPlaceholder {
+  overflow: hidden;
+  min-width: 0;
+  flex: 1;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.triggerPlaceholder {
+  color: var(--faint);
+}
+
+.popover {
+  position: fixed;
+  inset: auto;
+  z-index: 60;
+  width: 276px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--sans);
+  box-shadow: 0 4px 6px -1px rgba(38, 38, 38, 0.08), 0 2px 4px -2px rgba(38, 38, 38, 0.06);
+}
+
+.loading {
+  height: 296px;
+}
+
+.root {
+  position: relative;
+  user-select: none;
+  font-size: 14px;
+}
+
+.months {
+  position: relative;
+}
+
+.month {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.caption {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding-left: 4px;
+  padding-right: 72px;
+}
+
+.captionLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.dropdowns {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dropdownRoot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  transition: background-color 150ms ease;
+}
+
+.dropdownRoot:hover {
+  background: var(--bone);
+}
+
+.dropdownRoot:has(:focus-visible) {
+  outline: 2px solid var(--azul);
+}
+
+.dropdown {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  opacity: 0;
+  appearance: none;
+  cursor: pointer;
+}
+
+.nav {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+}
+
+.navBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.navBtn:hover {
+  background: var(--bone);
+  color: var(--ink);
+}
+
+.navBtn:focus-visible {
+  outline: 2px solid var(--azul);
+}
+
+.navBtn:disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.grid {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.weekdays {
+  display: flex;
+}
+
+.weekday {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 32px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--faint);
+}
+
+.week {
+  display: flex;
+  width: 100%;
+  margin-top: 2px;
+}
+
+.day {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  text-align: center;
+}
+
+.dayButton {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.dayButton:hover {
+  background: var(--azul-tint);
+  color: var(--azul);
+}
+
+.dayButton:focus-visible {
+  outline: 2px solid var(--azul);
+}
+
+.today {
+  font-weight: 600;
+  color: var(--azul);
+}
+
+.outside {
+  color: rgba(154, 152, 144, 0.6);
+}
+
+.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.selected > button,
+.selected > button:hover {
+  background: var(--azul);
+  font-weight: 600;
+  color: #fff;
+}
+
+.selected > button:hover {
+  background: var(--azul-hover);
+}
+
+.hidden {
+  visibility: hidden;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.footerBtn {
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.footerBtn:hover {
+  background: var(--bone);
+  color: var(--ink);
+}
+
+.footerBtnBrand {
+  font-weight: 500;
+  color: var(--azul);
+}
+
+.footerBtnBrand:hover {
+  background: var(--azul-tint);
+  color: var(--azul);
+}
