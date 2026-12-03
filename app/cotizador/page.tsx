@@ -82,9 +82,7 @@ export default function CotizadorPage() {
             Cotizador gratis para OTEC
           </p>
           <h1 className={styles.h1}>Cotizaciones de capacitación, listas en minutos.</h1>
-          <p className={styles.lede}>
-            Completa los datos y descarga un PDF claro para enviar a la empresa. Sin registro y sin costo.
-          </p>
+          <p className={styles.lede}>Completa los datos y descarga el PDF para enviar a la empresa. Gratis y sin registro.</p>
         </section>
 
         <Cotizador />
