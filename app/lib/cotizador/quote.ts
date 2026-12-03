@@ -192,14 +192,40 @@ function rutVerifier(body: string): string {
   return String(rest);
 }
 
-/** true si el RUT es válido; un campo vacío no se marca como error. */
+const RUT_MAX = 9; // hasta 8 dígitos más el verificador
+const RUT_MIN = 7; // 6 dígitos más el verificador
+
+/** true si el RUT es válido. */
 export function isValidRut(value: string): boolean {
   const clean = cleanRut(value);
-  if (clean.length < 2) return false;
+  if (clean.length < RUT_MIN || clean.length > RUT_MAX) return false;
   const body = clean.slice(0, -1);
   const dv = clean.slice(-1);
   if (!/^\d+$/.test(body)) return false;
   return rutVerifier(body) === dv;
+}
+
+/** Motivo por el que un RUT no es válido, o null si lo es o está vacío. */
+export function rutProblem(value: string): "incompleto" | "verificador" | null {
+  const clean = cleanRut(value);
+  if (!clean) return null;
+  if (clean.length < RUT_MIN) return "incompleto";
+  return isValidRut(clean) ? null : "verificador";
+}
+
+/**
+ * Formato mientras se escribe: solo números y una K final, máximo 9 caracteres,
+ * con puntos y guion (770360625 → 77.036.062-5).
+ */
+export function formatRutInput(value: string): string {
+  let clean = value.replace(/[^0-9kK]/g, "").toUpperCase().replace(/^K+/, "");
+  // La K solo puede ser el dígito verificador.
+  const k = clean.indexOf("K");
+  if (k !== -1) clean = clean.slice(0, k + 1).replace(/K(?!$)/g, "");
+  clean = clean.slice(0, RUT_MAX);
+  if (clean.length < 2) return clean;
+  const body = clean.slice(0, -1).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return `${body}-${clean.slice(-1)}`;
 }
 
 /** 12345678k → 12.345.678-K. Si no parece un RUT, lo deja como está. */
