@@ -12,9 +12,9 @@ import {
   computeQuote,
   emptyQuote,
   formatCLP,
-  formatRut,
+  formatRutInput,
   formatThousands,
-  isValidRut,
+  rutProblem,
   newLine,
   parseISODate,
   quoteFileName,
@@ -251,17 +251,21 @@ export default function Cotizador() {
 
   const bindRut = (key: "otecRut" | "clienteRut" | "rutTitular") => ({
     value: data[key],
-    onChange: (e: ChangeEvent<HTMLInputElement>) => set(key, e.target.value),
-    onBlur: () => {
-      setRutTouched((prev) => ({ ...prev, [key]: true }));
-      if (data[key].trim()) set(key, formatRut(data[key]));
-    },
+    onChange: (e: ChangeEvent<HTMLInputElement>) => set(key, formatRutInput(e.target.value)),
+    onBlur: () => setRutTouched((prev) => ({ ...prev, [key]: true })),
+    inputMode: "text" as const,
+    autoComplete: "off",
+    spellCheck: false,
+    maxLength: 12,
   });
 
-  const rutError = (key: "otecRut" | "clienteRut" | "rutTitular") =>
-    rutTouched[key] && data[key].trim() && !isValidRut(data[key])
-      ? "Revisa el RUT: el dígito verificador no coincide."
-      : undefined;
+  const rutError = (key: "otecRut" | "clienteRut" | "rutTitular") => {
+    if (!rutTouched[key]) return undefined;
+    const problem = rutProblem(data[key]);
+    if (problem === "incompleto") return "El RUT está incompleto.";
+    if (problem === "verificador") return "Revisa el RUT: el dígito verificador no coincide.";
+    return undefined;
+  };
 
   const updateLine = (id: string, patch: Partial<QuoteLine>) =>
     setData((prev) => ({
