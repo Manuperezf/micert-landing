@@ -73,6 +73,9 @@ export default function SiteFooter() {
               <Link className={styles.menuLink} href="/actividades">
                 Actividades
               </Link>
+              <Link className={styles.menuLink} href="/cotizador">
+                Cotizador gratis
+              </Link>
               <Link className={styles.menuLink} href="/precios">
                 Precios
               </Link>
