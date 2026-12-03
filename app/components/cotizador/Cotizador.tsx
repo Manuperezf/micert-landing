@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ChangeEvent, type DragEvent, type ReactNode } from "react";
+import { useEffect, useState, type ChangeEvent, type DragEvent, type ReactNode } from "react";
 import { sendGAEvent } from "@next/third-parties/google";
 import {
   ACENTOS,
@@ -138,7 +138,6 @@ export default function Cotizador() {
   const [dragging, setDragging] = useState(false);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
-  const fileRef = useRef<HTMLInputElement>(null);
 
   // Datos del OTEC guardados en este navegador.
   useEffect(() => {
@@ -329,6 +328,7 @@ export default function Cotizador() {
     setStatus("Empezaste una cotización nueva. Los datos de tu OTEC se mantienen.");
   };
 
+  const customColor = !ACENTOS.some((a) => a.value === data.acento.toLowerCase());
   const otecSummary = [data.otec.trim(), data.otecRut.trim()].filter(Boolean).join(" · ");
   const clienteSummary = [data.cliente.trim(), data.contacto.trim()].filter(Boolean).join(" · ");
 
@@ -340,9 +340,10 @@ export default function Cotizador() {
 
       <form className={styles.form} onSubmit={(e) => e.preventDefault()} noValidate>
         <div className={styles.card}>
-          <div className={styles.logoRow}>
+          <div>
+            <p className={styles.groupLabel}>Logo</p>
             <label
-              className={`${styles.logoDrop} ${dragging ? styles.logoDropActive : ""}`}
+              className={`${styles.dropzone} ${dragging ? styles.dropzoneActive : ""}`}
               onDragOver={(e) => {
                 e.preventDefault();
                 setDragging(true);
@@ -351,36 +352,43 @@ export default function Cotizador() {
               onDrop={onDrop}
             >
               <input
-                ref={fileRef}
                 type="file"
                 accept="image/png,image/jpeg"
-                aria-label="Subir logo del OTEC"
+                aria-label={data.logo ? "Cambiar el logo del OTEC" : "Subir el logo del OTEC"}
                 onChange={(e) => {
                   void handleLogo(e.target.files?.[0]);
                   e.target.value = "";
                 }}
               />
               {data.logo ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={data.logo.dataUrl} alt="Logo cargado" />
+                <span className={styles.dropLogo}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={data.logo.dataUrl} alt="Logo cargado" />
+                </span>
               ) : (
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M12 16V4" />
-                  <path d="M7 9l5-5 5 5" />
-                  <path d="M4 20h16" />
-                </svg>
+                <span className={styles.dropIcon} aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 16V4" />
+                    <path d="M7 9l5-5 5 5" />
+                    <path d="M4 20h16" />
+                  </svg>
+                </span>
               )}
+              <span className={styles.dropText}>
+                <span className={styles.dropTitle}>
+                  {dragging ? "Suelta el logo aquí" : data.logo ? "Logo cargado" : "Arrastra tu logo aquí"}
+                </span>
+                <span className={styles.hint}>
+                  {data.logo ? "Haz clic o arrastra otro para cambiarlo." : "O haz clic para elegirlo. PNG o JPG, hasta 2 MB."}
+                </span>
+              </span>
             </label>
-            <div className={styles.logoText}>
-              <span>Logo de tu OTEC</span>
-              <span className={styles.hint}>PNG o JPG, hasta 2 MB. Haz clic o arrástralo.</span>
-              {logoError ? <span className={styles.error}>{logoError}</span> : null}
-              {data.logo ? (
-                <button type="button" className={styles.textBtn} onClick={() => set("logo", null)}>
-                  Quitar logo
-                </button>
-              ) : null}
-            </div>
+            {logoError ? <p className={styles.error}>{logoError}</p> : null}
+            {data.logo ? (
+              <button type="button" className={styles.textBtn} onClick={() => set("logo", null)}>
+                Quitar logo
+              </button>
+            ) : null}
           </div>
 
           <div>
@@ -434,15 +442,21 @@ export default function Cotizador() {
                   onClick={() => set("acento", a.value)}
                 />
               ))}
-              <label className={styles.customColor}>
-                <input
-                  type="color"
-                  value={data.acento}
-                  onChange={(e) => set("acento", e.target.value)}
-                  aria-label="Elegir otro color"
-                />
+              <span className={styles.customColor}>
+                <label
+                  className={`${styles.swatch} ${styles.swatchCustom} ${customColor ? styles.swatchActive : ""}`}
+                  style={customColor ? { background: data.acento } : undefined}
+                  title="Elegir otro color"
+                >
+                  <input
+                    type="color"
+                    value={data.acento}
+                    onChange={(e) => set("acento", e.target.value)}
+                    aria-label="Elegir otro color"
+                  />
+                </label>
                 Otro
-              </label>
+              </span>
             </div>
           </div>
         </div>

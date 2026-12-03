@@ -24,7 +24,7 @@ const sheet: CSSProperties = {
   gap: 22,
   background: "#fff",
   color: INK,
-  fontFamily: "Helvetica, Arial, sans-serif",
+  fontFamily: "var(--sans)",
   fontSize: 12,
   lineHeight: 1.5,
   letterSpacing: 0,
@@ -105,7 +105,7 @@ export default function QuotePreview({ data }: { data: QuoteData }) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          fontWeight: 700,
+          fontWeight: 600,
           fontSize: 14,
         }}
       >
@@ -131,7 +131,7 @@ export default function QuotePreview({ data }: { data: QuoteData }) {
           <Ph
             value={otec}
             placeholder="Nombre de tu OTEC"
-            style={{ fontSize: 14, fontWeight: 700, ...(banda && otec ? { color: "#fff" } : null) }}
+            style={{ fontSize: 14, fontWeight: 600, ...(banda && otec ? { color: "#fff" } : null) }}
           />
           {otecRut ? <span style={banda ? undefined : muted}>RUT {otecRut}</span> : null}
         </div>
@@ -179,13 +179,13 @@ export default function QuotePreview({ data }: { data: QuoteData }) {
               }}
             >
               <Block label="Para">
-                <Ph value={data.cliente.trim()} placeholder="Empresa cliente" style={{ fontWeight: 700 }} />
+                <Ph value={data.cliente.trim()} placeholder="Empresa cliente" style={{ fontWeight: 600 }} />
                 {data.clienteRut.trim() ? <span>RUT {data.clienteRut.trim()}</span> : null}
                 {contacto ? <span>{contacto}</span> : null}
                 {data.clienteMail.trim() ? <span>{data.clienteMail.trim()}</span> : null}
               </Block>
               <Block label="De">
-                <Ph value={otec} placeholder="Tu OTEC" style={{ fontWeight: 700 }} />
+                <Ph value={otec} placeholder="Tu OTEC" style={{ fontWeight: 600 }} />
                 {data.otecDir.trim() ? <span>{data.otecDir.trim()}</span> : null}
                 {data.otecMail.trim() ? <span>{data.otecMail.trim()}</span> : null}
               </Block>
@@ -206,7 +206,7 @@ export default function QuotePreview({ data }: { data: QuoteData }) {
                 lineas.map((l, i) => (
                   <div key={l.id} style={{ ...tableCols, padding: "11px 0", borderBottom: `1px solid ${LINE}` }}>
                     <span style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
-                      <Ph value={l.concepto} placeholder="Concepto" style={{ fontWeight: 700 }} />
+                      <Ph value={l.concepto} placeholder="Concepto" style={{ fontWeight: 600 }} />
                       {i === 0 && c.detalleCurso ? <span style={muted}>{c.detalleCurso}</span> : null}
                     </span>
                     <span style={{ textAlign: "right" }}>{l.cantidad}</span>
@@ -216,7 +216,7 @@ export default function QuotePreview({ data }: { data: QuoteData }) {
                 ))
               ) : (
                 <div style={{ ...tableCols, padding: "11px 0", borderBottom: `1px solid ${LINE}`, color: FAINT }}>
-                  <span style={{ fontWeight: 700 }}>Curso</span>
+                  <span style={{ fontWeight: 600 }}>Curso</span>
                   <span style={{ textAlign: "right" }}>0</span>
                   <span style={{ textAlign: "right" }}>$0</span>
                   <span style={{ textAlign: "right" }}>$0</span>
@@ -260,7 +260,7 @@ export default function QuotePreview({ data }: { data: QuoteData }) {
                     }}
                   >
                     <span>{c.totalLabel}</span>
-                    <span style={{ fontSize: 20, fontWeight: 700, color: accent }}>{formatCLP(c.total)}</span>
+                    <span style={{ fontSize: 20, fontWeight: 600, color: accent }}>{formatCLP(c.total)}</span>
                   </div>
                 </div>
               </div>
@@ -312,7 +312,7 @@ export default function QuotePreview({ data }: { data: QuoteData }) {
 
             {data.firma.trim() || data.firmaCargo.trim() ? (
               <div style={{ display: "flex", flexDirection: "column", marginTop: 4 }}>
-                {data.firma.trim() ? <span style={{ fontWeight: 700 }}>{data.firma.trim()}</span> : null}
+                {data.firma.trim() ? <span style={{ fontWeight: 600 }}>{data.firma.trim()}</span> : null}
                 <span style={muted}>{[data.firmaCargo.trim(), otec].filter(Boolean).join(", ")}</span>
               </div>
             ) : null}

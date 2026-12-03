@@ -21,9 +21,60 @@ const LINE: [number, number, number] = [230, 228, 218];
 const BODY = 9;
 const LEAD = 13.5;
 
+// Inter Tight, la tipografía de micert.cl, en TTF estático (regular y seminegrita),
+// generado desde el archivo variable del sitio (SIL OFL 1.1).
+const FONT = "InterTight";
+const FONT_FILES = {
+  normal: "/fonts/cotizador/InterTight-Regular.ttf",
+  bold: "/fonts/cotizador/InterTight-SemiBold.ttf",
+} as const;
+
+let fontCache: Promise<Record<keyof typeof FONT_FILES, string>> | null = null;
+
+function toBase64(buffer: ArrayBuffer): string {
+  const bytes = new Uint8Array(buffer);
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    binary += String.fromCharCode.apply(null, Array.from(bytes.subarray(i, i + 0x8000)));
+  }
+  return btoa(binary);
+}
+
+function loadFonts() {
+  if (!fontCache) {
+    fontCache = Promise.all(
+      (Object.keys(FONT_FILES) as (keyof typeof FONT_FILES)[]).map(async (style) => {
+        const res = await fetch(FONT_FILES[style]);
+        const type = res.headers.get("content-type") ?? "";
+        if (!res.ok || type.includes("text/html")) throw new Error(`font ${style}`);
+        return [style, toBase64(await res.arrayBuffer())] as const;
+      }),
+    )
+      .then((entries) => Object.fromEntries(entries) as Record<keyof typeof FONT_FILES, string>)
+      .catch((err) => {
+        fontCache = null;
+        throw err;
+      });
+  }
+  return fontCache;
+}
+
 export async function buildQuotePdf(d: QuoteData): Promise<Blob> {
   const { jsPDF } = await import("jspdf");
   const doc = new jsPDF({ unit: "pt", format: "letter", compress: true });
+  // Cada documento nuevo necesita registrar las fuentes, vengan de la red o del caché.
+  let family = "helvetica";
+  try {
+    const fonts = await loadFonts();
+    for (const style of Object.keys(FONT_FILES) as (keyof typeof FONT_FILES)[]) {
+      const file = `${FONT}-${style}.ttf`;
+      doc.addFileToVFS(file, fonts[style]);
+      doc.addFont(file, FONT, style);
+    }
+    family = FONT;
+  } catch {
+    // Si la fuente no carga, el PDF sale igual con Helvetica.
+  }
   const c = computeQuote(d);
   const accent = hexToRgb(d.acento);
 
@@ -38,7 +89,7 @@ export async function buildQuotePdf(d: QuoteData): Promise<Blob> {
 
   const color = (rgb: [number, number, number]) => doc.setTextColor(rgb[0], rgb[1], rgb[2]);
   const font = (style: "normal" | "bold", size = BODY) => {
-    doc.setFont("helvetica", style);
+    doc.setFont(family, style);
     doc.setFontSize(size);
   };
   const hline = (y0: number, rgb = LINE, width = 0.75) => {
@@ -114,7 +165,7 @@ export async function buildQuotePdf(d: QuoteData): Promise<Blob> {
       font("normal", BODY);
       doc.text(otecRut, x, logoTop + 25);
     }
-    doc.setFont("helvetica", "normal");
+    doc.setFont(family, "normal");
     doc.setFontSize(19.5);
     doc.text("Cotización", PAGE_W - MX, logoTop + 14, { align: "right" });
     if (c.hasNumero) {
@@ -136,7 +187,7 @@ export async function buildQuotePdf(d: QuoteData): Promise<Blob> {
       doc.text(otecRut, x, y + 28);
     }
     color(INK);
-    doc.setFont("helvetica", "normal");
+    doc.setFont(family, "normal");
     doc.setFontSize(19.5);
     doc.text("Cotización", PAGE_W - MX, y + 16, { align: "right" });
     if (c.hasNumero) {
