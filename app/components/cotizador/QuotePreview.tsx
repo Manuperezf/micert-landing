@@ -113,7 +113,30 @@ export default function QuotePreview({ data }: { data: QuoteData }) {
       </span>
     );
 
-  const header = (
+  const clasica = data.plantilla === "clasica";
+  const clasicaHeader = (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10, textAlign: "center" }}>
+      {data.logo ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={data.logo.dataUrl} alt="" style={{ maxWidth: 160, maxHeight: 52, objectFit: "contain" }} />
+      ) : (
+        logoOrInitials(false)
+      )}
+      <div style={{ display: "flex", flexDirection: "column" }}>
+        <Ph value={otec} placeholder="Nombre de tu OTEC" style={{ fontSize: 14, fontWeight: 600 }} />
+        {otecRut ? <span style={muted}>RUT {otecRut}</span> : null}
+      </div>
+      <div style={{ display: "flex", alignItems: "center", gap: 16, width: "100%", marginTop: 2 }}>
+        <span style={{ flex: 1, height: 1, background: accent }} />
+        <span style={{ fontSize: 20, color: accent }}>
+          Cotización{c.hasNumero ? ` N° ${data.numero.trim()}` : ""}
+        </span>
+        <span style={{ flex: 1, height: 1, background: accent }} />
+      </div>
+    </div>
+  );
+
+  const header = clasica ? clasicaHeader : (
     <div
       style={{
         display: "flex",
@@ -173,8 +196,8 @@ export default function QuotePreview({ data }: { data: QuoteData }) {
                 display: "grid",
                 gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
                 gap: 24,
-                padding: banda ? "0 0 16px" : "16px 0",
-                borderTop: banda ? "none" : `1px solid ${LINE}`,
+                padding: banda || clasica ? "0 0 16px" : "16px 0",
+                borderTop: banda || clasica ? "none" : `1px solid ${LINE}`,
                 borderBottom: `1px solid ${LINE}`,
               }}
             >

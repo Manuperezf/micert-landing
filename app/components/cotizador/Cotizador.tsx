@@ -396,7 +396,7 @@ export default function Cotizador() {
               Plantilla
             </p>
             <div className={styles.templates} role="radiogroup" aria-labelledby="plantilla-label">
-              {(["simple", "banda"] as Plantilla[]).map((p) => {
+              {(["simple", "banda", "clasica"] as Plantilla[]).map((p) => {
                 const active = data.plantilla === p;
                 return (
                   <button
@@ -410,6 +410,15 @@ export default function Cotizador() {
                     <span className={styles.thumb} aria-hidden="true">
                       {p === "banda" ? (
                         <span className={styles.thumbBand} style={{ background: data.acento }} />
+                      ) : p === "clasica" ? (
+                        <span className={styles.thumbCenter}>
+                          <span className={styles.thumbDot} style={{ background: data.acento }} />
+                          <span className={styles.thumbRule}>
+                            <span style={{ background: data.acento }} />
+                            <span className={styles.thumbRuleGap} />
+                            <span style={{ background: data.acento }} />
+                          </span>
+                        </span>
                       ) : (
                         <span className={styles.thumbHead}>
                           <span className={styles.thumbDot} style={{ background: data.acento }} />
@@ -421,7 +430,7 @@ export default function Cotizador() {
                       <span className={styles.thumbBar} style={{ width: "60%" }} />
                       <span className={styles.thumbTotal} style={{ background: data.acento }} />
                     </span>
-                    {p === "simple" ? "Simple" : "Banda"}
+                    {p === "simple" ? "Simple" : p === "banda" ? "Banda" : "Clásica"}
                   </button>
                 );
               })}

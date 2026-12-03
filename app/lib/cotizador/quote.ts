@@ -2,7 +2,7 @@
 // y los textos coincidan siempre. Todo ocurre en el navegador; nada se envía a
 // un servidor.
 
-export type Plantilla = "simple" | "banda";
+export type Plantilla = "simple" | "banda" | "clasica";
 export type Validez = "15" | "30" | "60" | "exacta";
 export type Iva = "exento" | "afecto";
 

@@ -173,6 +173,42 @@ export async function buildQuotePdf(d: QuoteData): Promise<Blob> {
       doc.text(`N° ${d.numero.trim()}`, PAGE_W - MX, logoTop + 28, { align: "right" });
     }
     y = bandH + 10;
+  } else if (d.plantilla === "clasica") {
+    const cx = PAGE_W / 2;
+    if (d.logo) {
+      const maxW = 120;
+      const maxH = 39;
+      const ratio = Math.min(maxW / d.logo.width, maxH / d.logo.height);
+      drawLogo(cx - (d.logo.width * ratio) / 2, y, maxW, maxH);
+      y += maxH + 12;
+    } else {
+      drawInitials(cx - 15, y, 30, false);
+      y += 30 + 12;
+    }
+    if (otecName) {
+      font("bold", 10.5);
+      color(INK);
+      doc.text(otecName, cx, y + 8, { align: "center" });
+      y += 14;
+    }
+    if (otecRut) {
+      font("normal", BODY);
+      color(MUTED);
+      doc.text(otecRut, cx, y + 8, { align: "center" });
+      y += 13;
+    }
+    y += 16;
+    const title = c.hasNumero ? `Cotización N° ${d.numero.trim()}` : "Cotización";
+    doc.setFont(family, "normal");
+    doc.setFontSize(15);
+    color(accent);
+    const tw = doc.getTextWidth(title);
+    doc.text(title, cx, y + 5, { align: "center" });
+    doc.setDrawColor(accent[0], accent[1], accent[2]);
+    doc.setLineWidth(0.75);
+    doc.line(MX, y, cx - tw / 2 - 12, y);
+    doc.line(cx + tw / 2 + 12, y, PAGE_W - MX, y);
+    y += 22;
   } else {
     let x = MX;
     x += (d.logo ? drawLogo(x, y, 112, 36) : drawInitials(x, y + 3, 30, false)) + 9;
@@ -236,7 +272,7 @@ export async function buildQuotePdf(d: QuoteData): Promise<Blob> {
       }),
   );
   const infoH = 12 + LEAD + Math.max(1, ...colLines.map((l) => l.length)) * LEAD + 6;
-  if (d.plantilla !== "banda") hline(y);
+  if (d.plantilla === "simple") hline(y);
   columns.forEach((col, i) => {
     const x = MX + i * (colW + colGap);
     let yy = y + 12 + 8;

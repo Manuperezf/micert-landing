@@ -260,7 +260,7 @@
 
 .templates {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 120px));
+  grid-template-columns: repeat(3, minmax(0, 120px));
   gap: 12px;
 }
 
@@ -298,6 +298,32 @@
 .thumbBand {
   height: 18px;
   margin: -10px -10px 2px;
+}
+
+.thumbCenter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.thumbRule {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.thumbRule > span:not(.thumbRuleGap) {
+  flex: 1;
+  height: 1.5px;
+}
+
+.thumbRuleGap {
+  width: 26px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line-strong);
 }
 
 .thumbHead {
