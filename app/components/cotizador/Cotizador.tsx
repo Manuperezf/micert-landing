@@ -33,7 +33,7 @@ const MAX_LOGO_BYTES = 2 * 1024 * 1024;
 const LOGO_MAX_SIDE = 600;
 
 type Action = "download" | "whatsapp" | "email";
-type Origin = "preview" | "form";
+type Origin = "form";
 
 const EXAMPLE_OTEC: Partial<QuoteData> = {
   otec: "Andes Capacitación SpA",
@@ -481,7 +481,6 @@ export default function Cotizador() {
                   setWarning(null);
                   if (warning.missing.includes("la empresa cliente")) setOpenCliente(true);
                   if (warning.missing.includes("los datos de tu OTEC")) setOpenOtec(true);
-                  if (where === "preview") switchView("editar");
                 }}
               >
                 Seguir editando
@@ -521,17 +520,13 @@ export default function Cotizador() {
 
       <div className={styles.previewCol}>
         <QuotePreview data={data} />
-        <div className={styles.previewActions}>
-          <button
-            type="button"
-            className={`${styles.btn} ${styles.btnPrimary}`}
-            onClick={() => run("download", "preview")}
-            disabled={busy}
-          >
-            {busy && origin === "preview" ? "Generando PDF…" : "Descargar PDF"}
-          </button>
-          {feedback("preview")}
-        </div>
+        <button
+          type="button"
+          className={`${styles.textBtn} ${styles.mobileOnly} ${styles.backToEdit}`}
+          onClick={() => switchView("editar")}
+        >
+          Volver a editar
+        </button>
       </div>
 
       <form className={styles.form} onSubmit={(e) => e.preventDefault()} noValidate>
