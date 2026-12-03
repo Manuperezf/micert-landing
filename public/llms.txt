@@ -9,6 +9,7 @@ MiCert Digital SpA. Certificados digitales verificables, sin PDF editables ni co
 - [Inicio](https://micert.cl/): qué es MiCert, para qué sirve y para quién
 - [Eventos](https://micert.cl/eventos): certificados de asistencia para webinars, charlas y seminarios
 - [Actividades](https://micert.cl/actividades): registro de asistencia con QR y encuesta de satisfacción anónima para clases online y presenciales
+- [Cotizador gratis](https://micert.cl/cotizador): genera cotizaciones de capacitación en PDF, con RUT, validez, IVA exento o afecto y código SENCE; gratis, sin registro y sin guardar datos en servidores
 - [Planes y precios](https://micert.cl/precios): planes Básico, Estándar y Pro, packs adicionales, Actividades y demo sin costo
 - [Recursos](https://micert.cl/recursos): guías sobre certificación digital, SENCE y normativa
 

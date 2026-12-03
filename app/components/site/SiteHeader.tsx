@@ -15,6 +15,7 @@ const MENU_LINKS: readonly MenuLink[] = [
   { href: "/#como-funciona", label: "Cursos" },
   { href: "/eventos", label: "Eventos" },
   { href: "/actividades", label: "Actividades", badge: "Nuevo" },
+  { href: "/cotizador", label: "Cotizador", badge: "Gratis" },
   { href: "/precios", label: "Precios" },
   { href: "/recursos", label: "Recursos" },
 ];

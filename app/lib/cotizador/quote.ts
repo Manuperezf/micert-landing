@@ -1,0 +1,323 @@
+// Lógica del cotizador: la usan la vista previa y el PDF, para que los números
+// y los textos coincidan siempre. Todo ocurre en el navegador; nada se envía a
+// un servidor.
+
+export type Plantilla = "simple" | "banda" | "clasica";
+export type Validez = "15" | "30" | "60" | "exacta";
+export type Iva = "exento" | "afecto";
+
+export type QuoteLine = {
+  id: string;
+  concepto: string;
+  cantidad: string;
+  valor: string;
+};
+
+export type QuoteLogo = {
+  dataUrl: string;
+  width: number;
+  height: number;
+};
+
+export type QuoteData = {
+  numero: string;
+  emision: string;
+  validez: Validez;
+  vence: string;
+  plantilla: Plantilla;
+  acento: string;
+  logo: QuoteLogo | null;
+  otec: string;
+  otecRut: string;
+  otecDir: string;
+  otecMail: string;
+  cliente: string;
+  clienteRut: string;
+  contacto: string;
+  cargo: string;
+  clienteMail: string;
+  lineas: QuoteLine[];
+  descuento: string;
+  iva: Iva;
+  modalidad: string;
+  horas: string;
+  lugar: string;
+  fecha: string;
+  sence: string;
+  pago: string;
+  incluye: string;
+  notas: string;
+  firma: string;
+  firmaCargo: string;
+  banco: string;
+  tipoCuenta: string;
+  nCuenta: string;
+  rutTitular: string;
+  mailPago: string;
+};
+
+export const ACENTOS = [
+  { value: "#262626", label: "Negro" },
+  { value: "#0c59f2", label: "Azul" },
+  { value: "#1f6b57", label: "Verde" },
+  { value: "#0e7490", label: "Petróleo" },
+  { value: "#9a3f27", label: "Terracota" },
+  { value: "#6b3fa0", label: "Morado" },
+] as const;
+
+export const MODALIDADES = ["Presencial", "E-learning", "Sincrónica online", "Mixta"] as const;
+
+export const FORMAS_DE_PAGO = [
+  "Orden de compra, pago a 30 días",
+  "Orden de compra, pago a 60 días",
+  "Transferencia antes del inicio",
+  "50% al inicio y 50% al cierre",
+] as const;
+
+export const TIPOS_DE_CUENTA = ["Cuenta corriente", "Cuenta vista", "Cuenta RUT", "Cuenta de ahorro"] as const;
+
+const MESES = [
+  "enero", "febrero", "marzo", "abril", "mayo", "junio",
+  "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+];
+
+let lineSeq = 0;
+export function newLine(partial: Partial<QuoteLine> = {}): QuoteLine {
+  lineSeq += 1;
+  return { id: `l${Date.now().toString(36)}${lineSeq}`, concepto: "", cantidad: "1", valor: "", ...partial };
+}
+
+/** Fecha de hoy en Chile, en formato AAAA-MM-DD. */
+export function todayISO(): string {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Santiago",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
+  return `${get("year")}-${get("month")}-${get("day")}`;
+}
+
+export function emptyQuote(): QuoteData {
+  return {
+    numero: "",
+    emision: todayISO(),
+    validez: "30",
+    vence: "",
+    plantilla: "simple",
+    acento: ACENTOS[0].value,
+    logo: null,
+    otec: "",
+    otecRut: "",
+    otecDir: "",
+    otecMail: "",
+    cliente: "",
+    clienteRut: "",
+    contacto: "",
+    cargo: "",
+    clienteMail: "",
+    lineas: [newLine()],
+    descuento: "",
+    iva: "exento",
+    modalidad: MODALIDADES[0],
+    horas: "",
+    lugar: "",
+    fecha: "",
+    sence: "",
+    pago: FORMAS_DE_PAGO[0],
+    incluye: "",
+    notas: "",
+    firma: "",
+    firmaCargo: "",
+    banco: "",
+    tipoCuenta: TIPOS_DE_CUENTA[0],
+    nCuenta: "",
+    rutTitular: "",
+    mailPago: "",
+  };
+}
+
+/** Campos que se recuerdan en el navegador para la próxima cotización. */
+export const REMEMBERED_FIELDS = [
+  "plantilla", "acento", "logo", "otec", "otecRut", "otecDir", "otecMail",
+  "pago", "firma", "firmaCargo", "banco", "tipoCuenta", "nCuenta", "rutTitular", "mailPago",
+] as const satisfies readonly (keyof QuoteData)[];
+
+export function toInt(value: string): number {
+  const n = parseInt(String(value).replace(/\D/g, ""), 10);
+  return Number.isFinite(n) ? n : 0;
+}
+
+export function formatCLP(value: number): string {
+  const sign = value < 0 ? "-" : "";
+  const digits = Math.round(Math.abs(value)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return `${sign}$${digits}`;
+}
+
+/** Separador de miles mientras se escribe un monto. */
+export function formatThousands(value: string): string {
+  const digits = value.replace(/\D/g, "").replace(/^0+(?=\d)/, "");
+  return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}
+
+export function parseISODate(iso: string): Date | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+  if (!m) return null;
+  const date = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+export function formatLongDate(date: Date | null): string {
+  if (!date) return "";
+  return `${date.getDate()} de ${MESES[date.getMonth()]} de ${date.getFullYear()}`;
+}
+
+/* RUT chileno -------------------------------------------------------------- */
+
+function cleanRut(value: string): string {
+  return value.replace(/[^0-9kK]/g, "").toUpperCase();
+}
+
+function rutVerifier(body: string): string {
+  let sum = 0;
+  let factor = 2;
+  for (let i = body.length - 1; i >= 0; i -= 1) {
+    sum += Number(body[i]) * factor;
+    factor = factor === 7 ? 2 : factor + 1;
+  }
+  const rest = 11 - (sum % 11);
+  if (rest === 11) return "0";
+  if (rest === 10) return "K";
+  return String(rest);
+}
+
+/** true si el RUT es válido; un campo vacío no se marca como error. */
+export function isValidRut(value: string): boolean {
+  const clean = cleanRut(value);
+  if (clean.length < 2) return false;
+  const body = clean.slice(0, -1);
+  const dv = clean.slice(-1);
+  if (!/^\d+$/.test(body)) return false;
+  return rutVerifier(body) === dv;
+}
+
+/** 12345678k → 12.345.678-K. Si no parece un RUT, lo deja como está. */
+export function formatRut(value: string): string {
+  const clean = cleanRut(value);
+  if (clean.length < 2 || !/^\d+$/.test(clean.slice(0, -1))) return value.trim();
+  const body = clean.slice(0, -1).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return `${body}-${clean.slice(-1)}`;
+}
+
+/* Cálculo ------------------------------------------------------------------ */
+
+export type ComputedLine = {
+  id: string;
+  concepto: string;
+  cantidad: number;
+  unitario: number;
+  total: number;
+};
+
+export type ComputedQuote = {
+  lineas: ComputedLine[];
+  subtotal: number;
+  descuentoPct: number;
+  descuento: number;
+  neto: number;
+  iva: number;
+  total: number;
+  afecto: boolean;
+  emisionTxt: string;
+  venceTxt: string;
+  detalleCurso: string;
+  incluye: string[];
+  iniciales: string;
+  hasNumero: boolean;
+  hasSence: boolean;
+  hasNotas: boolean;
+  hasBanco: boolean;
+  totalLabel: string;
+};
+
+export function computeQuote(d: QuoteData): ComputedQuote {
+  const lineas = d.lineas
+    .filter((l) => l.concepto.trim() || toInt(l.valor) > 0)
+    .map((l) => {
+      const cantidad = toInt(l.cantidad);
+      const unitario = toInt(l.valor);
+      return { id: l.id, concepto: l.concepto.trim(), cantidad, unitario, total: cantidad * unitario };
+    });
+  const subtotal = lineas.reduce((acc, l) => acc + l.total, 0);
+  const descuentoPct = Math.min(100, toInt(d.descuento));
+  const descuento = Math.round((subtotal * descuentoPct) / 100);
+  const neto = subtotal - descuento;
+  const afecto = d.iva === "afecto";
+  const iva = afecto ? Math.round(neto * 0.19) : 0;
+
+  const emision = parseISODate(d.emision) ?? parseISODate(todayISO());
+  let vence: Date | null = null;
+  if (d.validez === "exacta") {
+    vence = parseISODate(d.vence);
+  } else if (emision) {
+    vence = new Date(emision.getFullYear(), emision.getMonth(), emision.getDate() + Number(d.validez));
+  }
+
+  const horas = toInt(d.horas);
+  const detalleCurso = [
+    d.modalidad,
+    horas ? `${horas} ${horas === 1 ? "hora" : "horas"}` : "",
+    d.lugar.trim(),
+    d.fecha.trim(),
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
+  const words = d.otec
+    .replace(/\b(SpA|Ltda\.?|S\.A\.|EIRL|Limitada)\b/gi, "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  const iniciales = ((words[0]?.[0] ?? "") + (words[1]?.[0] ?? "")).toUpperCase();
+
+  return {
+    lineas,
+    subtotal,
+    descuentoPct,
+    descuento,
+    neto,
+    iva,
+    total: neto + iva,
+    afecto,
+    emisionTxt: formatLongDate(emision),
+    venceTxt: formatLongDate(vence),
+    detalleCurso,
+    incluye: d.incluye.split("\n").map((s) => s.trim()).filter(Boolean),
+    iniciales,
+    hasNumero: d.numero.trim() !== "",
+    hasSence: d.sence.trim() !== "",
+    hasNotas: d.notas.trim() !== "",
+    hasBanco: d.banco.trim() !== "" && d.nCuenta.trim() !== "",
+    totalLabel: afecto ? "Total" : "Total exento de IVA",
+  };
+}
+
+/** Nombre del archivo PDF, sin caracteres que rompan descargas. */
+export function quoteFileName(d: QuoteData): string {
+  const base = ["Cotizacion", d.numero.trim() || d.cliente.trim()].filter(Boolean).join(" ");
+  const safe = base
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^A-Za-z0-9 ._-]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  return `${safe || "Cotizacion"}.pdf`;
+}
+
+export function hexToRgb(hex: string): [number, number, number] {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
+  if (!m) return [38, 38, 38];
+  const n = parseInt(m[1], 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
