@@ -166,14 +166,7 @@ export default function QuotePreview({ data }: { data: QuoteData }) {
     </div>
   );
 
-  const condiciones = [
-    data.pago.trim() ? `${data.pago.trim()}.` : "",
-    data.otecMail.trim() ? `Para confirmar, envía la orden de compra a ${data.otecMail.trim()}.` : "",
-    c.hasSence
-      ? `Código SENCE ${data.sence.trim()}. Imputable a franquicia tributaria, sujeto a los requisitos de la empresa.`
-      : "",
-    "Valores en pesos chilenos.",
-  ].filter(Boolean);
+  const condiciones = c.condiciones;
 
   const contacto = [data.contacto.trim(), data.cargo.trim()].filter(Boolean).join(", ");
   const lineas = c.lineas.length ? c.lineas : null;

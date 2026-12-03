@@ -46,7 +46,9 @@ export type QuoteData = {
   descuento: string;
   iva: Iva;
   sence: string;
-  pago: string;
+  documento: DocumentoContratacion;
+  condicion: CondicionPago;
+  condicionOtra: string;
   incluye: string;
   notas: string;
   firma: string;
@@ -69,12 +71,24 @@ export const ACENTOS = [
 
 export const MODALIDADES = ["Presencial", "E-learning", "Sincrónica online", "Mixta"] as const;
 
-export const FORMAS_DE_PAGO = [
-  "Orden de compra, pago a 30 días",
-  "Orden de compra, pago a 60 días",
-  "Transferencia antes del inicio",
-  "50% al inicio y 50% al cierre",
-] as const;
+export type DocumentoContratacion = "sin_oc" | "con_oc" | "contrato";
+export type CondicionPago = "anticipado" | "30_dias" | "50_50" | "contra_factura" | "otra";
+
+export const DOCUMENTOS_CONTRATACION: { value: DocumentoContratacion; label: string }[] = [
+  { value: "sin_oc", label: "Sin orden de compra" },
+  { value: "con_oc", label: "Con orden de compra" },
+  { value: "contrato", label: "Según contrato o convenio" },
+];
+
+// Sin plazos mayores a 30 días: la Ley 21.217 prohíbe pactarlos cuando una empresa
+// de menor tamaño factura a una que no lo es, salvo excepciones en su beneficio.
+export const CONDICIONES_PAGO: { value: CondicionPago; label: string }[] = [
+  { value: "anticipado", label: "Anticipado" },
+  { value: "30_dias", label: "A 30 días desde la factura" },
+  { value: "50_50", label: "50% al inicio y 50% al cierre" },
+  { value: "contra_factura", label: "Contra factura" },
+  { value: "otra", label: "Otra condición acordada" },
+];
 
 export const TIPOS_DE_CUENTA = ["Cuenta corriente", "Cuenta vista", "Cuenta RUT", "Cuenta de ahorro"] as const;
 
@@ -148,7 +162,9 @@ export function emptyQuote(): QuoteData {
     descuento: "",
     iva: "exento",
     sence: "",
-    pago: FORMAS_DE_PAGO[0],
+    documento: "sin_oc",
+    condicion: "anticipado",
+    condicionOtra: "",
     incluye: "",
     notas: "",
     firma: "",
@@ -164,7 +180,7 @@ export function emptyQuote(): QuoteData {
 /** Campos que se recuerdan en el navegador para la próxima cotización. */
 export const REMEMBERED_FIELDS = [
   "plantilla", "acento", "logo", "otec", "otecRut", "otecDir", "otecMail",
-  "pago", "firma", "firmaCargo", "banco", "tipoCuenta", "nCuenta", "rutTitular", "mailPago",
+  "documento", "condicion", "condicionOtra", "firma", "firmaCargo", "banco", "tipoCuenta", "nCuenta", "rutTitular", "mailPago",
 ] as const satisfies readonly (keyof QuoteData)[];
 
 export function toInt(value: string): number {
@@ -288,7 +304,33 @@ export type ComputedQuote = {
   hasNotas: boolean;
   hasBanco: boolean;
   totalLabel: string;
+  condiciones: string[];
 };
+
+/** Texto de Condiciones del documento: lo usan la vista previa y el PDF. */
+export function quoteConditions(d: QuoteData): string[] {
+  const mail = d.otecMail.trim();
+  const pago: Record<CondicionPago, string> = {
+    anticipado: "Pago anticipado, antes del inicio del curso.",
+    "30_dias": "Pago a 30 días desde la recepción de la factura.",
+    "50_50": "Pago de 50% al inicio y 50% al cierre del curso.",
+    contra_factura: "Pago contra factura.",
+    otra: d.condicionOtra.trim() ? `${d.condicionOtra.trim().replace(/\.$/, "")}.` : "",
+  };
+  const contratacion: Record<DocumentoContratacion, string> = {
+    sin_oc: mail ? `Para confirmar, responde con tu aceptación a ${mail}.` : "Para confirmar, basta con tu aceptación por escrito.",
+    con_oc: mail ? `Para confirmar, envía la orden de compra a ${mail}.` : "Para confirmar, envía la orden de compra.",
+    contrato: "Se rige por el contrato o convenio vigente entre las partes.",
+  };
+  return [
+    pago[d.condicion] ?? "",
+    contratacion[d.documento] ?? "",
+    d.sence.trim()
+      ? `Código SENCE ${d.sence.trim()}. Imputable a franquicia tributaria, sujeto a los requisitos de la empresa.`
+      : "",
+    "Valores en pesos chilenos.",
+  ].filter(Boolean);
+}
 
 export function computeQuote(d: QuoteData): ComputedQuote {
   const lineas = d.lineas
@@ -345,6 +387,7 @@ export function computeQuote(d: QuoteData): ComputedQuote {
     hasNotas: d.notas.trim() !== "",
     hasBanco: d.banco.trim() !== "" && d.nCuenta.trim() !== "",
     totalLabel: afecto ? "Total" : "Total exento de IVA",
+    condiciones: quoteConditions(d),
   };
 }
 

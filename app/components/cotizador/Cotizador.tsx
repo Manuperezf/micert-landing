@@ -5,7 +5,8 @@ import Link from "next/link";
 import { sendGAEvent } from "@next/third-parties/google";
 import {
   ACENTOS,
-  FORMAS_DE_PAGO,
+  CONDICIONES_PAGO,
+  DOCUMENTOS_CONTRATACION,
   MODALIDADES,
   REMEMBERED_FIELDS,
   TIPOS_DE_CUENTA,
@@ -983,13 +984,35 @@ export default function Cotizador() {
             <Field label="Código SENCE" className={styles.full}>
               <input className={styles.input} inputMode="numeric" placeholder="Opcional" {...bind("sence")} />
             </Field>
-            <Field label="Forma de pago" className={styles.full}>
-              <select className={styles.input} {...bind("pago")}>
-                {FORMAS_DE_PAGO.map((p) => (
-                  <option key={p}>{p}</option>
+            <p className={`${styles.subhead} ${styles.full}`}>Contratación y pago</p>
+            <Field label="Documento de contratación">
+              <select className={styles.input} {...bind("documento")}>
+                {DOCUMENTOS_CONTRATACION.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label}
+                  </option>
                 ))}
               </select>
             </Field>
+            <Field label="Condición de pago">
+              <select className={styles.input} {...bind("condicion")}>
+                {CONDICIONES_PAGO.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            {data.condicion === "otra" ? (
+              <Field label="Condición acordada" className={styles.full}>
+                <input
+                  className={styles.input}
+                  placeholder="Ej: Pago en 3 cuotas mensuales"
+                  {...bind("condicionOtra")}
+                />
+              </Field>
+            ) : null}
+            <p className={`${styles.subhead} ${styles.full}`}>Contenido y firma</p>
             <Field label="Qué incluye (una línea por ítem)" className={styles.full}>
               <textarea className={styles.input} {...bind("incluye")} />
             </Field>

@@ -409,14 +409,7 @@ export async function buildQuotePdf(d: QuoteData): Promise<Blob> {
     y += h + 18;
   };
 
-  const condiciones = [
-    d.pago.trim() ? `${d.pago.trim()}.` : "",
-    d.otecMail.trim() ? `Para confirmar, envía la orden de compra a ${d.otecMail.trim()}.` : "",
-    c.hasSence
-      ? `Código SENCE ${d.sence.trim()}. Imputable a franquicia tributaria, sujeto a los requisitos de la empresa.`
-      : "",
-    "Valores en pesos chilenos.",
-  ].filter(Boolean);
+  const condiciones = c.condiciones;
   twoColumns(c.incluye.length ? { label: "Incluye", lines: c.incluye } : null, {
     label: "Condiciones",
     lines: condiciones,
