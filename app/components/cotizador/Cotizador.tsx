@@ -934,7 +934,7 @@ export default function Cotizador() {
                   >
                     {detalle ? (
                       <>
-                        <span className={styles.lineDetailText}>{detalle}</span>
+                        <span className={styles.lineDetailText}>{detalle.replace(/\n/g, " · ")}</span>
                         <span className={styles.lineDetailEdit}>Editar</span>
                       </>
                     ) : (

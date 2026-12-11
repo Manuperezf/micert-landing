@@ -318,7 +318,7 @@ export async function buildQuotePdf(d: QuoteData): Promise<Blob> {
     font("bold");
     const conceptLines = wrap(l.concepto || "Concepto", descW);
     font("normal");
-    const detailLines = l.detalle ? wrap(l.detalle, descW) : [];
+    const detailLines = l.detalle ? l.detalle.split("\n").flatMap((part) => wrap(part, descW)) : [];
     const rowH = 8 + (conceptLines.length + detailLines.length) * LEAD + 4;
     if (y + rowH > PAGE_H - BOTTOM) {
       footer();

@@ -114,18 +114,34 @@ export function newLine(partial: Partial<QuoteLine> = {}): QuoteLine {
   };
 }
 
-/** Texto del detalle de una línea: modalidad · horas · lugar · fecha · descripción. */
+/** Quita una etiqueta que el usuario haya escrito en el campo ("lugar: Mi casa" → "Mi casa"). */
+function withoutLabel(value: string, labels: string[]): string {
+  const v = (value ?? "").trim();
+  const re = new RegExp(`^(?:${labels.join("|")})\\s*:\\s*`, "i");
+  return v.replace(re, "").trim();
+}
+
+/**
+ * Detalle de una línea en dos partes: los datos con su etiqueta en una línea
+ * ("Modalidad: Presencial · Duración: 8 horas · Lugar: … · Fecha: …") y, debajo,
+ * la descripción libre. Separadas por un salto de línea.
+ */
 export function lineDetail(l: Pick<QuoteLine, "modalidad" | "horas" | "lugar" | "fecha" | "descripcion">): string {
   const horas = toInt(l.horas ?? "");
-  return [
-    (l.modalidad ?? "").trim(),
-    horas ? `${horas} ${horas === 1 ? "hora" : "horas"}` : "",
-    (l.lugar ?? "").trim(),
-    (l.fecha ?? "").trim(),
-    (l.descripcion ?? "").trim(),
+  const modalidad = withoutLabel(l.modalidad, ["modalidad"]);
+  const lugar = withoutLabel(l.lugar, ["lugar"]);
+  const fecha = withoutLabel(l.fecha, ["fecha", "fechas"]);
+  // Espacio sin quiebre entre la etiqueta y su valor, para que el PDF no los separe.
+  const nb = "\u00a0";
+  const datos = [
+    modalidad ? `Modalidad:${nb}${modalidad}` : "",
+    horas ? `Duración:${nb}${horas}${nb}${horas === 1 ? "hora" : "horas"}` : "",
+    lugar ? `Lugar:${nb}${lugar}` : "",
+    fecha ? `Fecha:${nb}${fecha}` : "",
   ]
     .filter(Boolean)
     .join(" · ");
+  return [datos, withoutLabel(l.descripcion, ["descripción", "descripcion"])].filter(Boolean).join("\n");
 }
 
 /** Fecha de hoy en Chile, en formato AAAA-MM-DD. */
