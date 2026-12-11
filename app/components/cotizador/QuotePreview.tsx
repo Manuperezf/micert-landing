@@ -223,7 +223,7 @@ export default function QuotePreview({ data }: { data: QuoteData }) {
                   <div key={l.id} style={{ ...tableCols, padding: "11px 0", borderBottom: `1px solid ${LINE}` }}>
                     <span style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
                       <Ph value={l.concepto} placeholder="Concepto" style={{ fontWeight: 600 }} />
-                      {l.detalle ? <span style={muted}>{l.detalle}</span> : null}
+                      {l.detalle ? <span style={{ ...muted, whiteSpace: "pre-line" }}>{l.detalle}</span> : null}
                     </span>
                     <span style={{ textAlign: "right" }}>{l.cantidad}</span>
                     <span style={{ textAlign: "right" }}>{formatCLP(l.unitario)}</span>
