@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import FinalCta from "./site/FinalCta";
 import ArticleShare from "./ArticleShare";
 import ArticleFeedback from "./ArticleFeedback";
@@ -31,6 +32,25 @@ function readingMinutes(article: ResourceArticle) {
   if (article.closingQuote) parts.push(article.closingQuote.text);
   const words = parts.join(" ").trim().split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 200));
+}
+
+function renderInline(text: string) {
+  const pattern = /\[([^\]]+)\]\((\/[^)\s]*)\)/g;
+  const nodes: ReactNode[] = [];
+  let last = 0;
+  let match: RegExpExecArray | null;
+  while ((match = pattern.exec(text)) !== null) {
+    if (match.index > last) nodes.push(text.slice(last, match.index));
+    nodes.push(
+      <Link key={match.index} href={match[2]}>
+        {match[1]}
+      </Link>,
+    );
+    last = match.index + match[0].length;
+  }
+  if (nodes.length === 0) return text;
+  if (last < text.length) nodes.push(text.slice(last));
+  return nodes;
 }
 
 function SectionQuote({ quote }: { quote: ArticleQuote }) {
@@ -173,7 +193,7 @@ export default function ArticleLayout({ article }: ArticleLayoutProps) {
             {article.sections.map((section) => (
               <section key={section.id} id={section.id}>
                 <h2>{section.title}</h2>
-                {section.intro ? <p>{section.intro}</p> : null}
+                {section.intro ? <p>{renderInline(section.intro)}</p> : null}
                 {section.quote && section.quoteFirst ? (
                   <SectionQuote quote={section.quote} />
                 ) : null}
@@ -202,10 +222,10 @@ export default function ArticleLayout({ article }: ArticleLayoutProps) {
                   </div>
                 )}
                 {section.tableNote ? (
-                  <p className="article-table-note">{section.tableNote}</p>
+                  <p className="article-table-note">{renderInline(section.tableNote)}</p>
                 ) : null}
                 {section.paragraphs?.map((paragraph, i) => (
-                  <p key={i}>{paragraph}</p>
+                  <p key={i}>{renderInline(paragraph)}</p>
                 ))}
                 {section.bullets && section.bullets.length > 0 ? (
                   <ul className="article-bullets">
@@ -217,7 +237,7 @@ export default function ArticleLayout({ article }: ArticleLayoutProps) {
                           </strong>
                         ) : null}
                         {item.lead ? " " : null}
-                        {item.text}
+                        {renderInline(item.text)}
                       </li>
                     ))}
                   </ul>
@@ -229,7 +249,7 @@ export default function ArticleLayout({ article }: ArticleLayoutProps) {
                         <span className="article-step-num">{i + 1}</span>
                         <span className="article-step-copy">
                           <strong className="article-step-lead">{step.lead}</strong>
-                          <span className="article-step-text">{step.text}</span>
+                          <span className="article-step-text">{renderInline(step.text)}</span>
                         </span>
                       </li>
                     ))}
