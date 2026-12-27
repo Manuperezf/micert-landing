@@ -89,7 +89,7 @@ export default function ActividadesDocuments() {
         </div>
         <Link
           className={`${styles.btn} ${styles.btnOnDark}`}
-          href="/#como-funciona"
+          href="/cursos"
         >
           Certificados para cursos →
         </Link>

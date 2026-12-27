@@ -7,6 +7,7 @@ MiCert Digital SpA. Certificados digitales verificables, sin PDF editables ni co
 ## Principal
 
 - [Inicio](https://micert.cl/): qué es MiCert, para qué sirve y para quién
+- [Cursos](https://micert.cl/cursos): certificados con código único y QR para los cursos de un OTEC, emitidos desde Excel, enviados por correo y verificables en una página pública
 - [Eventos](https://micert.cl/eventos): certificados de asistencia para webinars, charlas y seminarios
 - [Actividades](https://micert.cl/actividades): registro de asistencia con QR y encuesta de satisfacción anónima para clases online y presenciales
 - [Cotizador gratis](https://micert.cl/cotizador): genera cotizaciones de capacitación en PDF, con RUT, validez, IVA exento o afecto y código SENCE; gratis, sin registro y sin guardar datos en servidores

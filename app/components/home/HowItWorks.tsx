@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import styles from "./home.module.css";
 
 const STEPS = [
@@ -40,6 +41,10 @@ export default function HowItWorks() {
             <h2 className={styles.h2}>
               De Excel a certificado emitido, en tres pasos.
             </h2>
+            <Link className={styles.arrowLink} href="/cursos">
+              Ver certificados para cursos{" "}
+              <span className={styles.arrow}>→</span>
+            </Link>
           </div>
           <p className={styles.howNote}>
             El diseño se define una sola vez. Después, cada curso es cargar,

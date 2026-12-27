@@ -64,7 +64,7 @@ export default function SiteFooter() {
               <Link className={styles.menuLink} href="/#como-funciona">
                 Cómo funciona
               </Link>
-              <Link className={styles.menuLink} href="/#como-funciona">
+              <Link className={styles.menuLink} href="/cursos">
                 Cursos
               </Link>
               <Link className={styles.menuLink} href="/eventos">
