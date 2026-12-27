@@ -12,7 +12,7 @@ type MenuLink = {
 };
 
 const MENU_LINKS: readonly MenuLink[] = [
-  { href: "/#como-funciona", label: "Cursos" },
+  { href: "/cursos", label: "Cursos" },
   { href: "/eventos", label: "Eventos" },
   { href: "/actividades", label: "Actividades", badge: "Nuevo" },
   { href: "/cotizador", label: "Cotizador", badge: "Gratis" },

@@ -57,6 +57,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: "https://micert.cl/cursos",
+      lastModified: new Date("2026-12-27"),
+      priority: 0.9,
+    },
+    {
       url: "https://micert.cl/eventos",
       lastModified,
       priority: 0.8,

@@ -1454,3 +1454,14 @@
     font-size: 24px;
   }
 }
+
+/* Página /cursos: el bloque Cómo funciona va justo después del producto. */
+.cursosHow {
+  padding-top: 140px;
+}
+
+@media (max-width: 767px) {
+  .cursosHow {
+    padding-top: 72px;
+  }
+}
