@@ -6,15 +6,51 @@ import FinalCta from "../components/site/FinalCta";
 import SiteFooter from "../components/site/SiteFooter";
 import SiteHeader from "../components/site/SiteHeader";
 import { DEMO_URL, MEET_URL } from "../components/home/links";
+import JsonLd from "../components/site/JsonLd";
 import { PACKS, PLANS } from "../lib/plans";
+import { buildSoftwareSchema } from "../lib/site-schema";
 import styles from "../components/eventos/eventos.module.css";
+
+const EVENTOS_DESCRIPTION =
+  "Emite certificados de asistencia con QR para tus webinars, charlas y seminarios. RUT opcional, duración en horas y minutos, online o presencial.";
 
 export const metadata: Metadata = {
   title: "Certificados de asistencia para webinars y charlas | MiCert",
-  description:
-    "Emite certificados de asistencia con QR para tus webinars, charlas y seminarios. RUT opcional, duración en horas y minutos, online o presencial.",
+  description: EVENTOS_DESCRIPTION,
   alternates: { canonical: "/eventos" },
 };
+
+const EVENTOS_BREADCRUMB_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Inicio",
+      item: "https://micert.cl/",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Eventos",
+      item: "https://micert.cl/eventos",
+    },
+  ],
+};
+
+const EVENTOS_SOFTWARE_SCHEMA = buildSoftwareSchema({
+  path: "/eventos",
+  description: EVENTOS_DESCRIPTION,
+  featureList: [
+    "Certificados de asistencia para webinars, charlas, seminarios, congresos y talleres",
+    "Documento de identidad opcional",
+    "Duración en horas y minutos",
+    "Modalidad online o presencial",
+    "Carga de asistentes desde Excel",
+    "Envío por correo con QR y botón para agregarlo a LinkedIn",
+  ],
+});
 
 const CHECKS = ["Sin costo adicional", "RUT opcional", "Con tu propio diseño"];
 
@@ -299,6 +335,8 @@ export default function EventosPage() {
 
   return (
     <div className={styles.page}>
+      <JsonLd data={EVENTOS_BREADCRUMB_SCHEMA} />
+      <JsonLd data={EVENTOS_SOFTWARE_SCHEMA} />
       <SiteHeader />
       <main>
         <section className={styles.hero}>

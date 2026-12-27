@@ -1,13 +1,32 @@
-import type { ResourceArticle } from "./recursos";
+import { ARTICLE_AUTHOR } from "./authors";
+import { articleModifiedISO, type ResourceArticle } from "./recursos";
 
 const SITE = "https://micert.cl";
 
 const organization = {
   "@type": "Organization",
+  "@id": `${SITE}/#organization`,
   name: "MiCert",
   url: SITE,
   logo: `${SITE}/logo.svg`,
 };
+
+function articleAuthorSchema() {
+  if (!ARTICLE_AUTHOR) return organization;
+  return {
+    "@type": "Person",
+    name: ARTICLE_AUTHOR.name,
+    jobTitle: ARTICLE_AUTHOR.jobTitle,
+    ...(ARTICLE_AUTHOR.url ? { url: ARTICLE_AUTHOR.url } : {}),
+    ...(ARTICLE_AUTHOR.image
+      ? { image: absoluteUrl(ARTICLE_AUTHOR.image) }
+      : {}),
+    ...(ARTICLE_AUTHOR.sameAs && ARTICLE_AUTHOR.sameAs.length > 0
+      ? { sameAs: ARTICLE_AUTHOR.sameAs }
+      : {}),
+    worksFor: organization,
+  };
+}
 
 function articleUrl(slug: string) {
   return `${SITE}/recursos/${slug}`;
@@ -25,10 +44,11 @@ export function buildArticleSchema(article: ResourceArticle) {
     headline: article.title,
     description: article.metaDescription || article.excerpt,
     datePublished: article.dateISO,
+    dateModified: articleModifiedISO(article),
     ...(article.coverImage
       ? { image: absoluteUrl(article.coverImage) }
       : {}),
-    author: organization,
+    author: articleAuthorSchema(),
     publisher: organization,
     mainEntityOfPage: articleUrl(article.slug),
     inLanguage: "es-CL",

@@ -5,6 +5,13 @@ import ArticleShare from "./ArticleShare";
 import ArticleFeedback from "./ArticleFeedback";
 import type { ArticleQuote, ResourceArticle } from "../lib/recursos";
 import { getRelatedArticles, tipoLabel } from "../lib/recursos";
+import { ArticleAuthorName, ArticleUpdated } from "./ArticleMeta";
+
+const BYLINE_SEP = (
+  <span className="article-byline-sep" aria-hidden="true">
+    ·
+  </span>
+);
 
 type ArticleLayoutProps = {
   article: ResourceArticle;
@@ -69,6 +76,7 @@ export default function ArticleLayout({ article }: ArticleLayoutProps) {
                 <p className="case-deck">{article.excerpt}</p>
                 <p className="case-meta">
                   <time dateTime={article.dateISO}>{article.date}</time>
+                  <ArticleUpdated article={article} separator=" · " />
                   {` · ${minutes} min de lectura`}
                 </p>
               </div>
@@ -128,6 +136,8 @@ export default function ArticleLayout({ article }: ArticleLayoutProps) {
                   ·
                 </span>
                 <time dateTime={article.dateISO}>{article.date}</time>
+                <ArticleUpdated article={article} separator={BYLINE_SEP} />
+                <ArticleAuthorName separator={BYLINE_SEP} />
               </div>
             </div>
 

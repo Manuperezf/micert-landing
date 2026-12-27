@@ -1,6 +1,4 @@
-"use client";
-
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { buildFaqPageSchema } from "../../lib/faq-schema";
 import styles from "../precios/precios.module.css";
 
@@ -16,8 +14,10 @@ type FaqAccordionProps = {
   id: string;
 };
 
+// Desplegable nativo (<details>): las respuestas quedan en el HTML y las
+// leen igual los buscadores, los lectores de IA y los lectores de pantalla,
+// aunque estén cerradas.
 export default function FaqAccordion({ title, items, id }: FaqAccordionProps) {
-  const [open, setOpen] = useState<boolean[]>(() => items.map(() => false));
   const schema = buildFaqPageSchema(
     items.map((item) => ({ question: item.question, answer: item.schemaText })),
   );
@@ -35,41 +35,19 @@ export default function FaqAccordion({ title, items, id }: FaqAccordionProps) {
           {title}
         </h2>
         <div className={styles.faqList}>
-          {items.map((item, index) => {
-            const panelId = `${id}-panel-${index}`;
-            const expanded = open[index];
-            return (
-              <div className={styles.faqItem} key={item.question}>
-                <button
-                  type="button"
-                  className={styles.faqButton}
-                  aria-expanded={expanded}
-                  aria-controls={panelId}
-                  onClick={() =>
-                    setOpen((current) =>
-                      current.map((value, i) => (i === index ? !value : value)),
-                    )
-                  }
-                >
-                  {item.question}
-                  <span
-                    className={`${styles.faqPlus} ${expanded ? styles.faqPlusOpen : ""}`}
-                    aria-hidden="true"
-                  >
-                    +
-                  </span>
-                </button>
-                <div
-                  className={styles.faqPanel}
-                  id={panelId}
-                  role="region"
-                  hidden={!expanded}
-                >
-                  <p className={styles.faqAnswer}>{item.answer}</p>
-                </div>
+          {items.map((item) => (
+            <details className={styles.faqItem} key={item.question}>
+              <summary className={styles.faqButton}>
+                {item.question}
+                <span className={styles.faqPlus} aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <div className={styles.faqPanel}>
+                <p className={styles.faqAnswer}>{item.answer}</p>
               </div>
-            );
-          })}
+            </details>
+          ))}
         </div>
       </div>
     </section>
