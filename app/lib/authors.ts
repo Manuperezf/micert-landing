@@ -14,4 +14,9 @@ export type ArticleAuthor = {
   sameAs?: string[];
 };
 
-export const ARTICLE_AUTHOR: ArticleAuthor | null = null;
+export const ARTICLE_AUTHOR: ArticleAuthor | null = {
+  name: "Manuel Pérez Farías",
+  jobTitle: "Cofundador de MiCert",
+  url: "https://www.linkedin.com/in/manuperezfarias",
+  sameAs: ["https://www.linkedin.com/in/manuperezfarias"],
+};

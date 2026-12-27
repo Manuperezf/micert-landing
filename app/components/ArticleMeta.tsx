@@ -30,7 +30,9 @@ export function ArticleAuthorName({ separator }: { separator?: ReactNode }) {
     <>
       {separator}
       <span className="article-byline-author">
-        Por {ARTICLE_AUTHOR.name}, {ARTICLE_AUTHOR.jobTitle}
+        Por {ARTICLE_AUTHOR.name},{" "}
+        {ARTICLE_AUTHOR.jobTitle.charAt(0).toLowerCase() +
+          ARTICLE_AUTHOR.jobTitle.slice(1)}
       </span>
     </>
   );
