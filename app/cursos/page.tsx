@@ -4,6 +4,11 @@ import Link from "next/link";
 import FaqAccordion from "../components/site/FaqAccordion";
 import FinalCta from "../components/site/FinalCta";
 import JsonLd from "../components/site/JsonLd";
+import HomePlans from "../components/home/HomePlans";
+import HowItWorks from "../components/home/HowItWorks";
+import Industries from "../components/home/Industries";
+import ProductBlock from "../components/home/ProductBlock";
+import homeStyles from "../components/home/home.module.css";
 import SiteFooter from "../components/site/SiteFooter";
 import SiteHeader from "../components/site/SiteHeader";
 import { DEMO_URL, MEET_URL } from "../components/home/links";
@@ -14,9 +19,8 @@ import {
   CURSOS_SOFTWARE_SCHEMA,
   CURSOS_TITLE,
 } from "../lib/cursos";
-import { formatClp } from "../lib/actividades";
-import { PLANS } from "../lib/plans";
 import { getArticleBySlug, type ResourceArticle } from "../lib/recursos";
+import cursosStyles from "../components/cursos/cursos.module.css";
 import styles from "../components/eventos/eventos.module.css";
 
 export async function generateMetadata(
@@ -50,24 +54,6 @@ const CARD_ROWS = [
   ["Emitido por", "Norte Capacita"],
 ] as const;
 
-const STEPS = [
-  {
-    n: "01",
-    title: "Importa desde Excel",
-    text: "Sube la planilla del curso con el RUT, nombre, correo y nota de cada participante.",
-  },
-  {
-    n: "02",
-    title: "Diseña una vez",
-    text: "Campos arrastrables, firmas, logos y QR. Lo reutilizas en cada curso.",
-  },
-  {
-    n: "03",
-    title: "Emite y envía",
-    text: "Todo el curso de una vez. Llega al correo de cada participante y ves el estado de envío.",
-  },
-] as const;
-
 const FEATURES = [
   {
     title: "Código único y QR",
@@ -88,34 +74,6 @@ const FEATURES = [
     title: "Directo a LinkedIn",
     text: "El participante lo agrega a su perfil con un clic, con tu OTEC como emisor.",
     icon: "share",
-  },
-] as const;
-
-const RUBROS = [
-  {
-    title: "Minería",
-    text: "Inducción de faena, trabajo en altura, aislamiento y bloqueo.",
-    icon: "mineria",
-  },
-  {
-    title: "Construcción",
-    text: "Montaje de andamios, prevención de riesgos, operación de maquinaria.",
-    icon: "construccion",
-  },
-  {
-    title: "Salud",
-    text: "RCP y primeros auxilios, IAAS, atención de urgencias.",
-    icon: "salud",
-  },
-  {
-    title: "Logística y transporte",
-    text: "Grúa horquilla, manejo defensivo, carga y descarga.",
-    icon: "logistica",
-  },
-  {
-    title: "Industria y energía",
-    text: "Riesgo eléctrico, sustancias peligrosas, espacios confinados.",
-    icon: "energia",
   },
 ] as const;
 
@@ -179,18 +137,6 @@ function Kicker({
   );
 }
 
-const icon32 = {
-  width: 32,
-  height: 32,
-  viewBox: "0 0 32 32",
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 1.5,
-  strokeLinecap: "round" as const,
-  strokeLinejoin: "round" as const,
-  "aria-hidden": true as const,
-};
-
 const icon52 = {
   width: 52,
   height: 52,
@@ -202,49 +148,6 @@ const icon52 = {
   strokeLinejoin: "round" as const,
   "aria-hidden": true as const,
 };
-
-function RubroIcon({ name }: { name: (typeof RUBROS)[number]["icon"] }) {
-  if (name === "mineria") {
-    return (
-      <svg {...icon32} className={styles.typeIcon}>
-        <path d="M6 10c4-4 16-4 20 0" />
-        <path className={styles.accent} d="M16 6v20" />
-        <path d="M12 26h8" />
-      </svg>
-    );
-  }
-  if (name === "construccion") {
-    return (
-      <svg {...icon32} className={styles.typeIcon}>
-        <path d="M6 20a10 10 0 0 1 20 0" />
-        <path className={styles.accent} d="M16 10v4" />
-        <path d="M4 20h24v3H4z" />
-      </svg>
-    );
-  }
-  if (name === "salud") {
-    return (
-      <svg {...icon32} className={styles.typeIcon}>
-        <rect x="5" y="5" width="22" height="22" rx="3" />
-        <path className={styles.accent} d="M16 11v10M11 16h10" />
-      </svg>
-    );
-  }
-  if (name === "logistica") {
-    return (
-      <svg {...icon32} className={styles.typeIcon}>
-        <path d="M4 9h14v12H4zM18 13h5l4 4v4h-9" />
-        <circle className={styles.accent} cx="9" cy="23" r="2.5" />
-        <circle className={styles.accent} cx="22" cy="23" r="2.5" />
-      </svg>
-    );
-  }
-  return (
-    <svg {...icon32} className={styles.typeIcon}>
-      <path className={styles.accent} d="M18 4L9 18h7l-2 10 9-14h-7z" />
-    </svg>
-  );
-}
 
 function FeatureIcon({ name }: { name: (typeof FEATURES)[number]["icon"] }) {
   if (name === "qr") {
@@ -284,7 +187,6 @@ function FeatureIcon({ name }: { name: (typeof FEATURES)[number]["icon"] }) {
 }
 
 export default function CursosPage() {
-  const basic = PLANS.find((plan) => plan.id === "basico") ?? PLANS[0];
   const guides = GUIDE_SLUGS.map((slug) => getArticleBySlug(slug)).filter(
     (article): article is ResourceArticle => !!article,
   );
@@ -367,31 +269,12 @@ export default function CursosPage() {
           </div>
         </section>
 
-        <section className={`${styles.shell} ${styles.section}`}>
-          <div className={styles.head}>
-            <div className={styles.headCopy}>
-              <Kicker>Cómo funciona</Kicker>
-              <h2 className={styles.h2}>
-                De Excel a certificado emitido, en tres pasos.
-              </h2>
-            </div>
-            <p className={styles.aside}>
-              El diseño se define una sola vez. Después, cada curso es cargar,
-              revisar y emitir.
-            </p>
+        <div className={homeStyles.home}>
+          <ProductBlock />
+          <div className={homeStyles.cursosHow}>
+            <HowItWorks showCursosLink={false} />
           </div>
-          <div className={styles.steps}>
-            {STEPS.map((step) => (
-              <article key={step.n} className={styles.step}>
-                <span className={styles.stepNum}>{step.n}</span>
-                <div>
-                  <h3 className={styles.stepTitle}>{step.title}</h3>
-                  <p className={styles.stepText}>{step.text}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+        </div>
 
         <section className={`${styles.shell} ${styles.section}`}>
           <div className={styles.head}>
@@ -419,32 +302,9 @@ export default function CursosPage() {
           </div>
         </section>
 
-        <section className={`${styles.shell} ${styles.section}`}>
-          <div className={styles.head}>
-            <div className={styles.headCopy}>
-              <Kicker>Por rubro</Kicker>
-              <h2 className={styles.h2}>
-                Tus clientes están en faena, en obra o en el hospital. Sus
-                certificados también se verifican ahí.
-              </h2>
-            </div>
-            <p className={styles.aside}>
-              Cada OTEC certifica con su propio diseño, sea cual sea el rubro
-              que capacita.
-            </p>
-          </div>
-          <div className={styles.types}>
-            {RUBROS.map((item) => (
-              <article key={item.title} className={styles.type}>
-                <RubroIcon name={item.icon} />
-                <div>
-                  <h3 className={styles.typeTitle}>{item.title}</h3>
-                  <p className={styles.typeText}>{item.text}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+        <div className={homeStyles.home}>
+          <Industries />
+        </div>
 
         <section className={styles.audience}>
           <div className={styles.shell}>
@@ -466,36 +326,9 @@ export default function CursosPage() {
           </div>
         </section>
 
-        <section className={`${styles.shell} ${styles.price}`}>
-          <div className={styles.priceCopy}>
-            <Kicker>Precio</Kicker>
-            <h2 className={styles.h2}>Pagas según cuántos certificados emites.</h2>
-            <p className={styles.priceText}>
-              Los planes parten en {formatClp(basic.priceMonthly)} + IVA al
-              mes, sin instalación ni permanencia en el plan mensual. El plan
-              anual incluye 2 meses gratis.
-            </p>
-            <Link className={styles.arrowLink} href="/precios">
-              Ver planes y precios <span className={styles.arrow}>→</span>
-            </Link>
-          </div>
-          <div className={styles.panel}>
-            <h3 className={styles.panelTitle}>Planes mensuales</h3>
-            <p className={styles.panelText}>
-              Si un mes necesitas más, sumas un pack sin cambiar de plan.
-            </p>
-            <ul className={styles.packList}>
-              {PLANS.map((plan) => (
-                <li key={plan.id}>
-                  <span>
-                    {plan.name} · {plan.volume}
-                  </span>
-                  <span>{formatClp(plan.priceMonthly)} + IVA</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <div className={homeStyles.home}>
+          <HomePlans />
+        </div>
 
         {guides.length > 0 ? (
           <section className={`${styles.shell} ${styles.section}`}>
@@ -508,18 +341,30 @@ export default function CursosPage() {
                 Ver todas las guías <span className={styles.arrow}>→</span>
               </Link>
             </div>
-            <div className={styles.features}>
+            <div className={cursosStyles.guides}>
               {guides.map((article) => (
-                <article key={article.slug} className={styles.feature}>
+                <Link
+                  key={article.slug}
+                  href={`/recursos/${article.slug}`}
+                  className={cursosStyles.guide}
+                >
+                  {article.coverImage ? (
+                    <div className={cursosStyles.guideThumb}>
+                      <Image
+                        src={article.coverImage}
+                        alt=""
+                        fill
+                        sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) 45vw, 320px"
+                        className={cursosStyles.guideImg}
+                      />
+                    </div>
+                  ) : null}
                   <div>
-                    <h3 className={styles.featureTitle}>
-                      <Link href={`/recursos/${article.slug}`}>
-                        {article.title}
-                      </Link>
-                    </h3>
-                    <p className={styles.featureText}>{article.excerpt}</p>
+                    <span className={cursosStyles.guideTag}>{article.tipo}</span>
+                    <h3 className={cursosStyles.guideTitle}>{article.title}</h3>
+                    <p className={cursosStyles.guideText}>{article.excerpt}</p>
                   </div>
-                </article>
+                </Link>
               ))}
             </div>
           </section>

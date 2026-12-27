@@ -26,7 +26,11 @@ const STEPS = [
   },
 ];
 
-export default function HowItWorks() {
+export default function HowItWorks({
+  showCursosLink = true,
+}: {
+  showCursosLink?: boolean;
+}) {
   return (
     <section id="como-funciona" className={styles.how}>
       {/* Alias para los enlaces /#como del menú compartido. */}
@@ -41,10 +45,12 @@ export default function HowItWorks() {
             <h2 className={styles.h2}>
               De Excel a certificado emitido, en tres pasos.
             </h2>
-            <Link className={styles.arrowLink} href="/cursos">
-              Ver certificados para cursos{" "}
-              <span className={styles.arrow}>→</span>
-            </Link>
+            {showCursosLink ? (
+              <Link className={styles.arrowLink} href="/cursos">
+                Ver certificados para cursos{" "}
+                <span className={styles.arrow}>→</span>
+              </Link>
+            ) : null}
           </div>
           <p className={styles.howNote}>
             El diseño se define una sola vez. Después, cada curso es cargar,
