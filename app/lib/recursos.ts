@@ -2800,9 +2800,9 @@ export const RESOURCE_ARTICLES: ResourceArticle[] = [
     tipo: "Normativa",
     temas: ["SENCE"],
     title:
-      "Código SENCE: qué es, cómo lo obtiene un OTEC y cuánto dura",
+      "Código SENCE: qué es, cómo lo obtiene tu OTEC y cuánto dura",
     excerpt:
-      "El código SENCE es lo que permite que una empresa pague un curso con la franquicia tributaria. Te explicamos qué es, cómo se solicita paso a paso, qué limita cada modalidad y por qué una solicitud queda observada.",
+      "Si una empresa te pregunta si tu curso tiene código SENCE, en realidad te está preguntando si puede pagarlo con la franquicia tributaria. Te explicamos qué es el código, cómo se solicita, por qué una solicitud queda observada y cuánto dura.",
     author: "Equipo MiCert",
     date: "27 de diciembre de 2026",
     dateISO: "2026-12-27",
@@ -2816,146 +2816,73 @@ export const RESOURCE_ARTICLES: ResourceArticle[] = [
       "Qué es el código SENCE de un curso, quién lo solicita, cuánto cuesta, cuánto dura la inscripción y qué limita cada modalidad, según el instructivo de SENCE.",
     sections: [
       {
-        id: "respuesta-corta",
-        title: "Respuesta corta",
+        id: "la-pregunta-que-hace-la-empresa",
+        title: "La pregunta que hace la empresa",
         paragraphs: [
-          "El código SENCE es el identificador que SENCE le asigna a un curso cuando aprueba su inscripción en el Registro Nacional de Cursos. Solo los cursos inscritos ahí se pueden financiar con la franquicia tributaria de capacitación.",
-          "Lo solicita el OTEC, no la empresa ni el participante. La inscripción dura cuatro años desde que SENCE la autoriza, y cada curso necesita su propia solicitud, con horas, contenidos, relatores y valores definidos.",
+          "El código SENCE es el identificador que SENCE le asigna a un curso cuando aprueba su inscripción en el Registro Nacional de Cursos. Solo los cursos inscritos ahí se pueden financiar con la franquicia tributaria de capacitación. Lo solicita tu OTEC, curso por curso, y la inscripción dura cuatro años desde que SENCE la autoriza.",
+          "Por eso la pregunta \"¿tiene código SENCE?\" aparece tan temprano en una cotización. La franquicia permite que las empresas de primera categoría descuenten de su impuesto a la renta lo que gastan en capacitar a su gente, hasta el 1% de su planilla anual de remuneraciones imponibles. Según ChileAtiende, la empresa necesita una planilla superior a 35 UTM y tener pagadas las cotizaciones. Si tu curso tiene código, buena parte de él se paga con impuestos que la empresa igual iba a pagar. Si no lo tiene, te lo puede comprar igual, pero no puede imputarlo.",
         ],
       },
       {
-        id: "para-que-sirve",
-        title: "Para qué sirve el código SENCE",
+        id: "el-codigo-es-del-curso",
+        title: "El código es del curso, no de tu OTEC",
         paragraphs: [
-          "La franquicia tributaria permite que las empresas contribuyentes de primera categoría descuenten de su impuesto a la renta lo que gastan en capacitar a su gente, hasta el 1% de su planilla anual de remuneraciones imponibles. Según ChileAtiende, la empresa necesita una planilla superior a 35 UTM y tener pagadas las cotizaciones de sus trabajadores.",
-          "La condición es que el gasto corresponda a una capacitación autorizada por SENCE. Ahí entra el código: es la prueba de que ese curso, tal como está diseñado, fue aprobado. Sin código, la empresa puede contratar el curso igual, pero no puede imputarlo a la franquicia.",
-          "Para un OTEC, eso cambia la conversación comercial. Un curso con código es más fácil de vender a una empresa que ya tiene presupuesto de franquicia, porque para ella el curso se paga en buena parte con impuestos que igual iba a pagar.",
+          "Acá se confunden seguido dos registros distintos. Tu OTEC se registra como organismo en RUDO, el Registro Unificado de Organismos de SENCE, y para eso necesita, entre otras cosas, la certificación [NCh 2728](/recursos/nch-2728-norma-otec). Ese registro dice que tu organismo existe y está vigente.",
+          "El código SENCE, en cambio, se pide curso por curso. Un OTEC vigente en RUDO puede tener cursos con código y cursos sin código, y es lo más común. Si quieres repasar cómo se consulta la vigencia de un OTEC, está en [la guía de RUDO](/recursos/rudo-sence-como-usar-registro-otec).",
         ],
       },
       {
-        id: "codigo-del-curso-vs-registro-del-otec",
-        title: "El código es del curso, no del OTEC",
+        id: "que-presentas-en-la-solicitud",
+        title: "Qué presentas en la solicitud",
         paragraphs: [
-          "Se confunden seguido dos registros distintos. El OTEC se registra como organismo en RUDO, el Registro Unificado de Organismos de SENCE, y para eso necesita, entre otras cosas, la certificación NCh 2728. Ese registro dice que el organismo existe y está vigente.",
-          "El código SENCE, en cambio, se pide curso por curso. Un OTEC vigente en RUDO puede tener cursos con código y cursos sin código. Si quieres revisar cómo se consulta la vigencia de un OTEC, lo explicamos en [la guía de RUDO](/recursos/rudo-sence-como-usar-registro-otec), y los pasos para crear uno están en [requisitos para formar un OTEC](/recursos/requisitos-formar-otec-chile).",
+          "La solicitud no es un formulario corto. Según el instructivo de cursos de franquicia tributaria de SENCE (Resolución Exenta N° 1560, de abril de 2024), describes el curso completo: la competencia que desarrolla, a quién va dirigido, cuántos participantes tendrá y con qué requisitos de ingreso, al menos dos aprendizajes esperados con sus contenidos, las horas, la metodología y los relatores que lo dictarán.",
+          "También declaras la infraestructura, los materiales y los equipos, los requisitos técnicos y administrativos, como el instrumento de evaluación y la asistencia mínima, y los costos del curso. Todo eso va con una declaración jurada firmada por el OTEC. El mínimo total de una solicitud es de 8 horas, cualquiera sea su modalidad.",
         ],
       },
       {
-        id: "que-se-presenta",
-        title: "Qué presenta el OTEC en la solicitud",
-        intro:
-          "Según el instructivo de cursos de franquicia tributaria (Resolución Exenta N° 1560 de SENCE, de abril de 2024), la solicitud incluye:",
-        bullets: [
-          { lead: "La competencia a desarrollar", text: "y las características de los participantes a quienes va dirigido el curso." },
-          { lead: "El número de participantes", text: "y los requisitos de ingreso." },
-          { lead: "Los aprendizajes esperados,", text: "con un mínimo de dos, y los contenidos asociados a cada uno." },
-          { lead: "Las horas del curso.", text: "El mínimo total de una solicitud es de 8 horas, cualquiera sea su naturaleza." },
-          { lead: "Las técnicas metodológicas", text: "y los facilitadores o relatores que lo dictarán." },
-          { lead: "La infraestructura, los materiales y los equipos", text: "que se usarán." },
-          { lead: "Los requisitos técnicos y administrativos,", text: "como el instrumento de evaluación y la asistencia mínima." },
-          { lead: "Los costos", text: "de los facilitadores y el valor del curso." },
-          { lead: "Una declaración jurada", text: "firmada por el OTEC." },
-        ],
-      },
-      {
-        id: "modalidades",
+        id: "que-cambia-segun-la-modalidad",
         title: "Qué cambia según la modalidad",
-        table: {
-          headers: ["Modalidad", "Lo que fija el instructivo"],
-          rows: [
-            [
-              "Presencial",
-              "Sin un máximo fijo de participantes: el número debe calzar con la metodología. Exige al menos 75% de asistencia.",
-            ],
-            [
-              "E-learning sincrónico",
-              "Clases en línea en vivo. Máximo de 20 participantes por curso.",
-            ],
-            [
-              "E-learning asincrónico",
-              "El participante avanza en una plataforma sin clases en vivo. La plataforma se evalúa con una rúbrica.",
-            ],
-            [
-              "A distancia autoaprendizaje",
-              "SENCE informó en 2025 que esta modalidad está en transición y sería reemplazada por un nuevo tramo de e-learning asincrónico.",
-            ],
-          ],
-        },
-        tableNote:
-          "Fuente: Resolución Exenta N° 1560 de 2024 y documento de transición e-learning de SENCE (junio de 2025). SENCE señaló que trabaja en una nueva versión del instructivo, así que conviene revisar la vigente antes de presentar.",
+        paragraphs: [
+          "En un curso presencial, el instructivo no fija un máximo de participantes: el número tiene que calzar con la metodología. Sí exige que el participante cumpla al menos un 75% de asistencia.",
+          "En e-learning sincrónico, con clases en línea en vivo, el máximo es de 20 participantes por curso. En e-learning asincrónico, donde el participante avanza solo en una plataforma, SENCE evalúa la plataforma y los instrumentos de evaluación con una rúbrica. Y la modalidad de autoaprendizaje está en transición: en junio de 2025, SENCE informó que sería reemplazada por un nuevo tramo de e-learning asincrónico.",
+          "Ese mismo documento dice que SENCE trabaja en una nueva versión del instructivo. Antes de presentar un curso, conviene revisar cuál está vigente.",
+        ],
       },
       {
-        id: "paso-a-paso",
+        id: "como-se-obtiene-paso-a-paso",
         title: "Cómo se obtiene el código, paso a paso",
-        steps: [
-          {
-            lead: "Ingresa como OTEC.",
-            text: "En la sección de trámites para organismos del sitio de SENCE, con el RUT del OTEC y su Clave SENCE.",
-          },
-          {
-            lead: "Completa la solicitud.",
-            text: "Eliges la modalidad y llenas cada punto: competencia, participantes, aprendizajes, contenidos, horas, relatores, metodología, requisitos, infraestructura y valores.",
-          },
-          {
-            lead: "Espera la evaluación.",
-            text: "SENCE revisa la solicitud. Si la observa, puedes corregirla y reenviarla sin volver a llenar todo.",
-          },
-          {
-            lead: "Paga la inscripción.",
-            text: "Si se aprueba, queda como aprobada pendiente de pago. Según la guía de pago de SENCE, tienes 20 días corridos y el valor equivale a una UTM del mes en que pagas. Si no pagas a tiempo, la solicitud se tiene por no presentada.",
-          },
-          {
-            lead: "Descarga el código.",
-            text: "Después del pago, la acreditación se hace en las 24 horas hábiles siguientes. El curso aparece como autorizado, con su código SENCE, y puedes descargar en Excel el resumen de tus cursos vigentes.",
-          },
-        ],
         paragraphs: [
+          "Primero, entras a la sección de trámites para organismos del sitio de SENCE con el RUT de tu OTEC y su Clave SENCE, y completas la solicitud del curso.",
+          "Segundo, SENCE la evalúa. Si la observa, la corriges y la reenvías sin volver a llenar todo.",
+          "Tercero, si la aprueba, queda como aprobada pendiente de pago. Según la guía de pago de SENCE, tienes 20 días corridos para pagar y el valor equivale a una UTM del mes en que pagas. Si no pagas a tiempo, la solicitud se tiene por no presentada.",
+          "Cuarto, después del pago, la acreditación se hace en las 24 horas hábiles siguientes. El curso aparece como autorizado, con su código SENCE, y puedes descargar en Excel el resumen de tus cursos vigentes.",
           "Con el código en mano, la actividad se comunica a SENCE antes de que empiece el curso. ChileAtiende indica que debe informarse hasta dos días hábiles antes de su inicio.",
         ],
       },
       {
-        id: "por-que-se-observa",
+        id: "por-que-sence-observa-una-solicitud",
         title: "Por qué SENCE observa una solicitud",
         paragraphs: [
-          "El instructivo evalúa la solicitud por etapas, y estas son las causas que más pesan:",
-        ],
-        bullets: [
-          { lead: "La competencia o el perfil de participantes no se sostienen.", text: "Si falla esta primera etapa, la solicitud no cumple las condiciones mínimas para la franquicia." },
-          { lead: "Los ítems clave son débiles.", text: "Aprendizajes, técnicas metodológicas, requisitos técnicos y administrativos, infraestructura o materiales que no calzan con el curso." },
-          { lead: "La plataforma o la evaluación no llegan a la vara.", text: "En e-learning, la plataforma y los instrumentos de evaluación se miden con una rúbrica, y bajo \"bueno\" la solicitud queda observada." },
-          { lead: "Los costos no son consistentes", text: "con la modalidad, el número de participantes o la metodología." },
-          { lead: "El curso es regulado y falta la autorización.", text: "Si el curso requiere una autorización de otro organismo, no se puede volver a presentar hasta tenerla." },
+          "El instructivo evalúa por etapas, y la primera es la que más pesa: si la competencia o el perfil de los participantes no se sostienen, la solicitud no cumple las condiciones mínimas para la franquicia y no sigue adelante.",
+          "Después vienen los ítems clave. Aprendizajes, metodología, requisitos técnicos y administrativos, infraestructura o materiales que no calzan con el curso dejan la solicitud observada. En e-learning, si la plataforma o la evaluación quedan bajo \"bueno\" en la rúbrica, pasa lo mismo. Y SENCE revisa que los costos sean coherentes con la modalidad, el número de participantes y la metodología.",
+          "Hay un caso aparte: si el curso es regulado y necesita la autorización de otro organismo, no se puede volver a presentar hasta tenerla.",
         ],
       },
       {
-        id: "vigencia",
+        id: "cuanto-dura",
         title: "Cuánto dura el código SENCE",
         paragraphs: [
           "La inscripción en el Registro Nacional de Cursos tiene una vigencia de cuatro años, contados desde la fecha de su autorización. Pasado ese plazo, el curso deja de estar vigente para la franquicia.",
-          "Conviene llevar una planilla con la fecha de autorización de cada código y revisar con tiempo los que vencen, sobre todo los que más vendes. El resumen de cursos vigentes que entrega SENCE en Excel sirve como punto de partida.",
+          "Cuatro años parece mucho, hasta que un código de tus cursos más vendidos vence en medio de una cotización. Lleva una planilla con la fecha de autorización de cada código y revisa con tiempo los que vencen. El resumen de cursos vigentes que entrega SENCE en Excel sirve como punto de partida.",
         ],
       },
       {
-        id: "el-codigo-en-la-cotizacion-y-el-certificado",
-        title: "El código en la cotización y en el certificado",
+        id: "donde-encaja-micert",
+        title: "Dónde encaja MiCert (y dónde no)",
         paragraphs: [
-          "Una empresa que va a usar la franquicia quiere ver el código desde la cotización, porque con él revisa que el curso esté vigente y lo comunica a SENCE. En el [cotizador gratis de MiCert](/cotizador) puedes indicar el código SENCE del curso en la cotización en PDF.",
-          "En el certificado, recomendamos que el nombre del curso y las horas coincidan con lo inscrito, y que aparezca el código cuando el curso lo tiene. No es un detalle de forma: es lo que permite cruzar el certificado de un trabajador con el curso que la empresa imputó.",
-          "Con MiCert configuras esos campos en el editor y cada certificado sale con su código único y un QR que lleva a una página de verificación pública, con el curso, las horas, la asistencia y la evaluación. Lo explicamos en la página de [certificados para cursos](/cursos). MiCert no solicita códigos ni se conecta con SENCE: el trámite lo hace el OTEC en la plataforma de SENCE.",
-        ],
-      },
-      {
-        id: "fuentes",
-        title: "Fuentes",
-        bullets: [
-          { lead: "SENCE,", text: "Resolución Exenta N° 1560, de 30 de abril de 2024, que aprueba el instructivo de cursos de franquicia tributaria." },
-          { lead: "SENCE,", text: "guía de apoyo para solicitar cursos de capacitación vía franquicia tributaria (noviembre de 2019) y guía de pago del código de curso." },
-          { lead: "SENCE,", text: "Estrategia general de transición de la modalidad e-learning (junio de 2025)." },
-          { lead: "SENCE,", text: "Ficha de diseño del programa Franquicia Tributaria (febrero de 2026)." },
-          { lead: "ChileAtiende,", text: "ficha Franquicia Tributaria (actualizada el 6 de marzo de 2024)." },
-        ],
-        paragraphs: [
-          "Esta guía es informativa y no reemplaza las instrucciones de SENCE. Los plazos, montos y requisitos pueden cambiar: confírmalos en sence.gob.cl antes de presentar una solicitud.",
+          "Seamos claros sobre el alcance: MiCert no solicita códigos ni se conecta con SENCE. El trámite lo hace tu OTEC en la plataforma de SENCE.",
+          "Donde sí ayuda es antes y después. En el [cotizador gratis de MiCert](/cotizador) puedes indicar el código SENCE del curso en la cotización en PDF, que es donde la empresa lo busca primero. Y en el certificado conviene que el nombre del curso y las horas coincidan con lo inscrito, y que aparezca el código cuando el curso lo tiene: es lo que permite cruzar el certificado de un trabajador con el curso que la empresa imputó. Con MiCert configuras esos campos en el editor, y cada certificado sale con un código único y un QR que lleva a su página de verificación pública, con el curso, las horas, la asistencia y la evaluación. Lo explicamos en la página de [certificados para cursos](/cursos).",
+          "Nota: esta guía es informativa y se basa en la Resolución Exenta N° 1560 de 2024, las guías de solicitud y de pago de cursos de SENCE, su documento de transición e-learning de junio de 2025 y la ficha Franquicia Tributaria de ChileAtiende. Los plazos, montos y requisitos pueden cambiar: confírmalos en sence.gob.cl antes de presentar una solicitud.",
         ],
       },
       {
@@ -2970,7 +2897,7 @@ export const RESOURCE_ARTICLES: ResourceArticle[] = [
           {
             question: "¿Quién solicita el código SENCE?",
             answer:
-              "El OTEC, desde la plataforma de trámites de SENCE, con el RUT del organismo y su Clave SENCE. La empresa que contrata no lo solicita.",
+              "El OTEC, desde la plataforma de trámites de SENCE, con el RUT del organismo y su Clave SENCE. La empresa que contrata el curso no lo solicita.",
           },
           {
             question: "¿Cuánto cuesta obtener un código SENCE?",
@@ -2993,7 +2920,7 @@ export const RESOURCE_ARTICLES: ResourceArticle[] = [
               "Hasta 20 personas por curso, según el instructivo de SENCE. En cursos presenciales no hay un máximo fijo, pero el número debe ser coherente con la metodología.",
           },
           {
-            question: "¿Un OTEC puede dictar cursos sin código SENCE?",
+            question: "¿Mi OTEC puede dictar cursos sin código SENCE?",
             answer:
               "Sí. El código solo es necesario para que la empresa impute el curso a la franquicia tributaria. Un curso sin código se puede vender y certificar igual, pagado directamente por la empresa o la persona.",
           },
@@ -3011,9 +2938,9 @@ export const RESOURCE_ARTICLES: ResourceArticle[] = [
     tipo: "Normativa",
     temas: ["SENCE", "QR"],
     title:
-      "Registro de asistencia en cursos de capacitación: cómo se hace con SENCE y cómo hacerlo en cursos sin código",
+      "Registro de asistencia en tu OTEC: cómo funciona con SENCE y qué hacer en los cursos sin código",
     excerpt:
-      "En un curso con franquicia tributaria, la asistencia no se anota en una hoja: se registra en el Libro de Clases Electrónico o con ClaveÚnica en la plataforma e-learning. Te explicamos cómo funciona cada caso, qué pasa con el 75% y cómo registrar asistencia en los cursos que no tienen código.",
+      "En un curso con franquicia tributaria, la asistencia no se anota en una hoja: se marca con huella en el Libro de Clases Electrónico o con ClaveÚnica en la plataforma e-learning. Te explicamos cada caso, qué pasa con el 75% y cómo registrar la asistencia en los cursos que no tienen código.",
     author: "Equipo MiCert",
     date: "27 de diciembre de 2026",
     dateISO: "2026-12-27",
@@ -3027,106 +2954,46 @@ export const RESOURCE_ARTICLES: ResourceArticle[] = [
       "Cómo se registra la asistencia en cursos SENCE presenciales (LCE con huella) y e-learning (ClaveÚnica), qué exige el 75% y cómo hacerlo en cursos sin código.",
     sections: [
       {
-        id: "respuesta-corta",
-        title: "Respuesta corta",
+        id: "no-es-una-lista-que-se-firma",
+        title: "En un curso SENCE, la asistencia no es una lista que se firma",
         paragraphs: [
-          "En un curso presencial con franquicia tributaria, la asistencia se registra en el Libro de Clases Electrónico (LCE) de SENCE, con la huella del participante y del relator al entrar y al salir. En un curso e-learning con código SENCE, el participante inicia y cierra cada sesión con su RUT y ClaveÚnica, a través de la plataforma del OTEC conectada con SENCE.",
-          "Para quedar franquiciado, el participante necesita al menos 75% de asistencia. En los cursos sin código SENCE no hay un sistema oficial: cada OTEC elige cómo registrar, pero igual necesita un registro que pueda mostrar.",
+          "En un curso presencial con franquicia tributaria, la asistencia se registra en el Libro de Clases Electrónico (LCE) de SENCE, con la huella del participante y del relator al entrar y al salir. En un curso e-learning con código SENCE, el participante inicia y cierra cada sesión con su RUT y ClaveÚnica, desde la plataforma de tu OTEC conectada con SENCE. Para quedar franquiciado, necesita al menos un 75% de asistencia.",
+          "En los cursos sin código, en cambio, no hay un sistema oficial: tú eliges cómo registrar. Pero eso no significa que puedas registrar de cualquier forma. La empresa cliente lo pide, el certificado lo menciona y, en una auditoría, es la evidencia de que el curso se dictó.",
         ],
-      },
-      {
-        id: "tres-casos",
-        title: "Tres casos distintos",
-        table: {
-          headers: ["Tipo de curso", "Cómo se registra", "Quién lo define"],
-          rows: [
-            [
-              "Presencial con franquicia",
-              "Libro de Clases Electrónico, con huella dactilar",
-              "SENCE",
-            ],
-            [
-              "E-learning con código SENCE",
-              "Inicio y cierre de sesión con RUT y ClaveÚnica, desde la plataforma del OTEC",
-              "SENCE",
-            ],
-            [
-              "Curso sin código (cerrado para una empresa, abierto pagado, clase online)",
-              "Lista firmada, formulario o un sistema de registro",
-              "El OTEC",
-            ],
-          ],
-        },
       },
       {
         id: "libro-de-clases-electronico",
         title: "Cursos presenciales: el Libro de Clases Electrónico",
         paragraphs: [
           "El LCE es la herramienta de SENCE para registrar la asistencia de participantes y facilitadores en las actividades presenciales. SENCE indica que su uso es obligatorio para los OTEC y empresas que ejecutan actividades financiadas con la franquicia tributaria y bajo el programa Aprendices.",
-          "Tiene tres partes. SIRA es la aplicación de escritorio donde se marcan la entrada y la salida con un lector de huella; las huellas se validan contra el Registro Civil, y la aplicación puede registrar sin internet y sincronizar después. SIGECA administra los cursos informados a SENCE. GCA es la plataforma donde se revisa la asistencia y se emiten o anulan los certificados de asistencia.",
-        ],
-        bullets: [
-          { lead: "La sesión parte con el relator.", text: "Cuando el facilitador marca su entrada, la sesión queda iniciada y corre el tiempo. Si hay más de un relator, siempre debe quedar uno marcado para no cortar la sesión." },
-          { lead: "Hay 20 minutos de gracia.", text: "Se cuentan desde que entra el facilitador. Pasado ese plazo, el sistema registra atraso, y eso afecta el porcentaje de asistencia." },
-          { lead: "Al final, todos marcan salida.", text: "Participantes y facilitadores registran su salida al terminar la clase." },
-          { lead: "Una jornada completa", text: "se puede registrar en dos sesiones, con salida y entrada antes y después del almuerzo, o en una sola que queda en pausa durante el receso." },
+          "Tiene tres partes. SIRA es la aplicación de escritorio donde se marcan la entrada y la salida con un lector de huella; las huellas se validan contra el Registro Civil, y la aplicación puede registrar sin internet y sincronizar después. SIGECA administra los cursos informados a SENCE. Y GCA es la plataforma donde revisas la asistencia y emites o anulas los certificados de asistencia.",
+          "En la sala, la sesión parte cuando el relator marca su entrada. Desde ese momento corren 20 minutos de gracia; pasado ese plazo, el sistema registra atraso, y eso afecta el porcentaje. Si hay más de un relator, siempre debe quedar uno marcado para no cortar la sesión. Al final, participantes y relatores marcan su salida. Una jornada completa se puede registrar en dos sesiones, antes y después del almuerzo, o en una sola que queda en pausa durante el receso.",
         ],
       },
       {
         id: "e-learning",
         title: "Cursos e-learning con código SENCE",
         paragraphs: [
-          "En e-learning no hay huellero. SENCE pide que la plataforma del OTEC separe el inicio y el cierre de sesión de la ejecución del curso: el participante aprieta un botón de inicio, la plataforma lo lleva al registro de SENCE, ingresa su RUT y ClaveÚnica, y SENCE lo devuelve a la plataforma con la sesión registrada. Al terminar, hace lo mismo para cerrar.",
-          "Para eso, el OTEC tiene que hacer una integración técnica en su plataforma: generar un token con su Clave SENCE, agregar los botones de inicio y cierre, manejar los errores que devuelve SENCE y probar en el ambiente de pruebas antes de pasar a producción. SENCE recomienda además mostrar un cronómetro y avisar al participante 10 minutos antes del término. Los registros en producción no se pueden borrar.",
-          "Si tu plataforma es Moodle u otro LMS, esa integración la hace quien administra la plataforma, no el relator.",
+          "En e-learning no hay huellero. SENCE pide que la plataforma de tu OTEC separe el inicio y el cierre de sesión de la ejecución del curso: el participante aprieta un botón de inicio, la plataforma lo lleva al registro de SENCE, ingresa su RUT y ClaveÚnica, y SENCE lo devuelve a la plataforma con la sesión registrada. Al terminar, hace lo mismo para cerrar.",
+          "Para que eso funcione, alguien tiene que integrar tu plataforma con SENCE: generar un token con la Clave SENCE del OTEC, agregar los botones de inicio y cierre, manejar los errores que devuelve SENCE y probar en el ambiente de pruebas antes de pasar a producción. SENCE recomienda además mostrar un cronómetro y avisar al participante 10 minutos antes del término. Ojo con un detalle: los registros en producción no se pueden borrar. Si usas Moodle u otro LMS, esa integración la hace quien administra la plataforma, no el relator.",
         ],
       },
       {
         id: "el-75",
-        title: "El 75% de asistencia",
+        title: "El 75% se pierde de a poco",
         paragraphs: [
-          "SENCE fija que el participante debe tener al menos un 75% de asistencia para ser franquiciado, salvo excepciones respaldadas. Su ficha del programa Franquicia Tributaria de 2026 describe la condición de aprobación del mismo modo: que el usuario cumpla un 75% de asistencia.",
-          "En la práctica, eso significa que los atrasos y las salidas anticipadas cuentan. Un participante que llega 30 minutos tarde a varias sesiones puede quedar bajo el 75% sin haber faltado a ninguna. Conviene que el relator lo sepa y que el participante lo escuche el primer día.",
-          "Qué certificado recibe quien no llega al 75% es una decisión del OTEC. Algunos entregan un [certificado de participación](/recursos/certificado-de-participacion) en vez del de aprobación, siempre que el documento diga con claridad lo que acredita.",
+          "SENCE fija que el participante debe tener al menos un 75% de asistencia para ser franquiciado, salvo excepciones respaldadas. Su ficha del programa Franquicia Tributaria de 2026 describe la condición de aprobación del mismo modo.",
+          "Lo que muchos no ven es que los atrasos y las salidas anticipadas cuentan. Un participante que llega media hora tarde a varias sesiones puede quedar bajo el 75% sin haber faltado a ninguna. Conviene que tu relator lo sepa y que el participante lo escuche el primer día, no cuando ya no hay cómo recuperarlo.",
+          "Qué certificado recibe quien no llega al 75% es una decisión de tu OTEC. Algunos entregan un [certificado de participación](/recursos/certificado-de-participacion) en vez del de aprobación, siempre que el documento diga con claridad lo que acredita.",
         ],
       },
       {
         id: "cursos-sin-codigo",
         title: "Cursos sin código SENCE: cómo registrar la asistencia",
         paragraphs: [
-          "Muchos cursos de un OTEC no pasan por la franquicia: cursos cerrados que paga directo una empresa, cursos abiertos, diplomados o clases online. Ahí no hay LCE ni integración con SENCE, pero el registro sigue siendo necesario. La empresa cliente lo pide, el certificado lo menciona y, en una auditoría del sistema de gestión, es evidencia de que el curso se dictó.",
-          "Las opciones habituales son tres, y cada una tiene su punto débil:",
-        ],
-        table: {
-          headers: ["Método", "Funciona bien en", "Punto débil"],
-          rows: [
-            [
-              "Lista firmada en papel",
-              "Clases presenciales",
-              "No sirve en clases online y hay que escanearla y transcribirla",
-            ],
-            [
-              "Formulario en línea",
-              "Clases online",
-              "Cualquiera con el enlace puede marcar, aunque no esté en la clase",
-            ],
-            [
-              "Sistema con código de la clase",
-              "Online y presencial",
-              "Requiere que el relator muestre el código en el momento",
-            ],
-          ],
-        },
-      },
-      {
-        id: "buenas-practicas",
-        title: "Buenas prácticas para un registro que se sostenga",
-        bullets: [
-          { lead: "Define el criterio antes del curso.", text: "Cuánto atraso se tolera y qué porcentaje da derecho a certificado. Escríbelo en el programa." },
-          { lead: "Registra entrada y salida, no solo presencia.", text: "Un registro sin hora no permite calcular el porcentaje." },
-          { lead: "Que marque quien estuvo en la clase.", text: "Un código que da el relator en vivo evita que alguien marque desde fuera." },
-          { lead: "Corrige con motivo.", text: "Si alguien no alcanzó a marcar, el cambio debe quedar anotado con la razón y la fecha." },
-          { lead: "Guarda el registro junto al curso.", text: "El certificado, la asistencia y la evaluación deben poder cruzarse años después." },
+          "Muchos de tus cursos probablemente no pasan por la franquicia: cursos cerrados que paga directo una empresa, cursos abiertos, diplomados o clases online. Ahí no hay LCE ni integración con SENCE, y la forma de registrar la eliges tú.",
+          "La lista firmada en papel funciona en una sala, pero no sirve en una clase online y después hay que escanearla y transcribirla. El formulario en línea resuelve lo online, pero cualquiera con el enlace puede marcar, aunque no esté en la clase. Un registro con un código que da el relator en vivo funciona en los dos casos, con la condición de que el relator lo muestre en el momento.",
+          "Elijas lo que elijas, hay cuatro cosas que sostienen un registro. Define antes del curso cuánto atraso toleras y qué porcentaje da derecho a certificado, y escríbelo en el programa. Registra entrada y salida, no solo presencia, porque sin hora no hay porcentaje. Si alguien no alcanzó a marcar, corrige con un motivo y una fecha. Y guarda el registro junto al curso: el certificado, la asistencia y la evaluación tienen que poder cruzarse años después.",
         ],
       },
       {
@@ -3134,22 +3001,8 @@ export const RESOURCE_ARTICLES: ResourceArticle[] = [
         title: "Dónde encaja MiCert (y dónde no)",
         paragraphs: [
           "MiCert no reemplaza el Libro de Clases Electrónico ni la integración e-learning de SENCE. En un curso con franquicia, la asistencia oficial es la que queda en los sistemas de SENCE.",
-          "Para los cursos sin código, [MiCert Actividades](/actividades) registra la asistencia al final de cada clase, online o presencial: el relator muestra un QR y un código, y el participante marca desde su teléfono sin instalar nada ni crear una cuenta. Si alguien no alcanzó a marcar, lo registras con un motivo y queda en el historial. Al cerrar, tienes un registro en PDF con folio y la exportación a Excel, en el formato de carga para emitir los certificados.",
-          "Después, el certificado de [cada curso](/cursos) sale con un QR que lleva a su página de verificación, donde se ven el curso, las horas y la asistencia. Así, quien revisa el certificado de un trabajador ve el mismo dato que quedó en el registro.",
-        ],
-      },
-      {
-        id: "fuentes",
-        title: "Fuentes",
-        bullets: [
-          { lead: "SENCE,", text: "preguntas generales sobre el Libro de Clases Electrónico (LCE) y presentación del LCE (2022)." },
-          { lead: "SENCE,", text: "preguntas frecuentes sobre toma de asistencia en el LCE." },
-          { lead: "SENCE,", text: "manual técnico de integración del registro de asistencia e-learning, versión 1.1.6." },
-          { lead: "SENCE,", text: "Ficha de diseño del programa Franquicia Tributaria (febrero de 2026)." },
-          { lead: "SENCE,", text: "Resolución Exenta N° 1560 de 2024, instructivo de cursos de franquicia tributaria." },
-        ],
-        paragraphs: [
-          "Esta guía es informativa. Los procedimientos del LCE y de la integración e-learning los fija SENCE y pueden cambiar: revisa la versión vigente en sence.gob.cl.",
+          "Para los cursos sin código, [MiCert Actividades](/actividades) registra la asistencia al final de cada clase, online o presencial: el relator muestra un QR y un código, y el participante marca desde su teléfono sin instalar nada ni crear una cuenta. Si alguien no alcanzó a marcar, lo registras con un motivo y queda en el historial. Al cerrar, tienes un registro en PDF con folio y la exportación a Excel, en el formato de carga para emitir los certificados. Después, el certificado de [cada curso](/cursos) sale con un QR que lleva a su página de verificación, donde se ven el curso, las horas y la asistencia.",
+          "Nota: esta guía es informativa y se basa en las preguntas frecuentes y presentaciones de SENCE sobre el LCE, su manual técnico de integración del registro de asistencia e-learning, la ficha del programa Franquicia Tributaria de 2026 y la Resolución Exenta N° 1560 de 2024. Los procedimientos los fija SENCE y pueden cambiar: revisa la versión vigente en sence.gob.cl.",
         ],
       },
       {
@@ -3169,7 +3022,7 @@ export const RESOURCE_ARTICLES: ResourceArticle[] = [
           {
             question: "¿Cuánto atraso se permite en un curso SENCE presencial?",
             answer:
-              "El LCE da 20 minutos de gracia desde que marca el facilitador. Después de ese plazo registra atraso, lo que afecta el porcentaje de asistencia.",
+              "El LCE da 20 minutos de gracia desde que marca el relator. Después de ese plazo registra atraso, lo que afecta el porcentaje de asistencia.",
           },
           {
             question: "¿Qué asistencia mínima exige SENCE?",
@@ -3184,7 +3037,7 @@ export const RESOURCE_ARTICLES: ResourceArticle[] = [
           {
             question: "¿Cómo registro la asistencia en un curso sin código SENCE?",
             answer:
-              "No hay un sistema oficial. Puedes usar una lista firmada, un formulario o un sistema con un código que da el relator en la clase. Lo importante es registrar entrada y salida, corregir con motivo y guardar el registro junto al curso.",
+              "No hay un sistema oficial. Puedes usar una lista firmada, un formulario o un registro con un código que da el relator en la clase. Lo importante es registrar entrada y salida, corregir con motivo y guardar el registro junto al curso.",
           },
           {
             question: "¿MiCert reemplaza el LCE?",
@@ -3200,9 +3053,9 @@ export const RESOURCE_ARTICLES: ResourceArticle[] = [
     tipo: "Normativa",
     temas: ["NCh 2728", "SENCE"],
     title:
-      "NCh 2728: qué es la norma de calidad de los OTEC, qué exige y cómo se certifica",
+      "NCh 2728: qué es la norma de calidad de tu OTEC, qué exige y cómo se certifica",
     excerpt:
-      "La NCh 2728:2015 es la norma chilena que fija los requisitos del sistema de gestión de la calidad de un OTEC, y su certificación es parte de lo que SENCE revisa para registrarlo. Te explicamos qué pide, cómo se organiza y qué no es.",
+      "Todo OTEC ha escuchado de la NCh 2728, pero pocos han leído qué pide en realidad. Te explicamos qué es la norma, cómo se organiza, cómo se certifica, qué relación tiene con SENCE y qué no es.",
     author: "Equipo MiCert",
     date: "27 de diciembre de 2026",
     dateISO: "2026-12-27",
@@ -3216,32 +3069,26 @@ export const RESOURCE_ARTICLES: ResourceArticle[] = [
       "Qué es la NCh 2728:2015, la norma de calidad para OTEC del INN: qué exige, cómo se organiza, cómo se certifica y qué relación tiene con el registro en SENCE.",
     sections: [
       {
-        id: "respuesta-corta",
-        title: "Respuesta corta",
+        id: "que-es-la-nch-2728",
+        title: "Qué es la NCh 2728",
         paragraphs: [
-          "La NCh 2728 es la norma chilena \"Organismos técnicos de capacitación – Requisitos\", publicada por el Instituto Nacional de Normalización (INN). Su versión vigente es la NCh2728:2015, publicada el 21 de diciembre de 2015.",
-          "Fija los requisitos de un sistema de gestión de la calidad para los OTEC, sin importar su tamaño. Un organismo certificador la audita, y SENCE revisa esa certificación cuando registra a un OTEC: en RUDO solo se activan las áreas de capacitación aprobadas en la certificación NCh 2728.",
+          "La NCh 2728 es la norma chilena \"Organismos técnicos de capacitación – Requisitos\", del Instituto Nacional de Normalización (INN). Su versión vigente es la NCh2728:2015, publicada el 21 de diciembre de 2015. Fija los requisitos de un sistema de gestión de la calidad para los OTEC, sin importar su tamaño.",
+          "Para tu OTEC no es opcional. Un organismo certificador audita tu sistema contra la norma, y SENCE revisa esa certificación cuando te registra: en RUDO solo se activan las áreas de capacitación que quedaron aprobadas en tu certificación NCh 2728.",
         ],
       },
       {
         id: "que-busca-la-norma",
         title: "Qué busca la norma",
         paragraphs: [
-          "Según la descripción del propio INN, los requisitos de la NCh 2728 apuntan a que el OTEC:",
-        ],
-        bullets: [
-          { text: "Cuente con información para tomar decisiones estratégicas." },
-          { text: "Oriente su gestión a la satisfacción de los participantes." },
-          { text: "Defina las competencias que necesita su personal." },
-          { text: "Genere información periódica de sus resultados financieros." },
-          { text: "Documente cómo realiza el servicio de capacitación." },
+          "Según la descripción del propio INN, los requisitos de la NCh 2728 apuntan a cinco cosas: que el OTEC tenga información para tomar decisiones estratégicas, que oriente su gestión a la satisfacción de los participantes, que defina las competencias que necesita su personal, que genere información periódica de sus resultados financieros y que documente cómo realiza el servicio de capacitación.",
+          "Dicho de otra forma, la norma no pregunta si tus cursos son buenos. Pregunta si tu OTEC funciona de una manera que se pueda revisar, medir y mejorar.",
         ],
       },
       {
         id: "como-se-organiza",
         title: "Cómo se organiza la NCh 2728:2015",
         intro:
-          "El INN, en sus talleres sobre la norma, agrupa los requisitos en cinco grandes bloques:",
+          "En sus talleres sobre la norma, el INN agrupa los requisitos en cinco bloques:",
         table: {
           headers: ["Bloque", "Qué cubre"],
           rows: [
@@ -3268,24 +3115,24 @@ export const RESOURCE_ARTICLES: ResourceArticle[] = [
           ],
         },
         tableNote:
-          "Fuente: programa del taller del INN sobre el sistema de gestión para OTEC (2022). El texto completo de la norma se compra en la tienda del INN.",
+          "El texto completo de la norma se compra en la tienda del INN.",
       },
       {
         id: "como-se-certifica",
-        title: "Cómo se certifica",
+        title: "Cómo se certifica y qué tiene que ver SENCE",
         paragraphs: [
-          "La certificación la otorga un organismo certificador de sistemas, que audita el sistema de gestión del OTEC contra la norma. El certificado indica las áreas de capacitación que quedaron aprobadas.",
-          "Esa certificación se conecta con SENCE en el registro del OTEC. El manual del sistema RUDO se refiere a la \"Norma Chilena NCh2728 versión 2015 o sus actualizaciones\", indica que la información de la certificación se revisa en la visita técnica y que el OTEC solo debe activar las áreas que tiene aprobadas en su certificación.",
-          "Los pasos completos para crear y registrar un OTEC, con la constitución legal, la oficina y RUDO, están en [requisitos para formar un OTEC](/recursos/requisitos-formar-otec-chile). La duración del ciclo de certificación y la frecuencia de las auditorías de seguimiento conviene confirmarlas con el organismo certificador que contrates.",
+          "La certificación la otorga un organismo certificador de sistemas, que audita tu sistema de gestión contra la norma. El certificado indica las áreas de capacitación que quedaron aprobadas, y ese detalle importa más de lo que parece.",
+          "Es que la certificación se conecta con SENCE en el registro del OTEC. El manual del sistema RUDO se refiere a la \"Norma Chilena NCh2728 versión 2015 o sus actualizaciones\", indica que la información de la certificación se revisa en la visita técnica y que el OTEC solo debe activar las áreas que tiene aprobadas. Si tu certificación no cubre un área, esa área no se activa en tu registro.",
+          "Los pasos completos para crear y registrar un OTEC están en [requisitos para formar un OTEC](/recursos/requisitos-formar-otec-chile). La duración del ciclo de certificación y la frecuencia de las auditorías de seguimiento conviene confirmarlas con el organismo certificador que contrates.",
         ],
       },
       {
-        id: "que-no-es",
+        id: "lo-que-no-es",
         title: "Lo que la NCh 2728 no es",
-        bullets: [
-          { lead: "No es un formato de certificado.", text: "La norma no define qué campos lleva el certificado que recibe un participante. Exige un sistema de gestión; los datos del certificado de un curso con código los rige SENCE." },
-          { lead: "No es el código SENCE.", text: "La certificación es del organismo. El [código SENCE](/recursos/codigo-sence-curso) se pide curso por curso." },
-          { lead: "No es un manual para guardar en un cajón.", text: "Lo que se audita es que los procedimientos se usen: que haya registros reales de cursos dictados." },
+        paragraphs: [
+          "No es un formato de certificado. La norma no define qué campos lleva el certificado que recibe un participante: exige un sistema de gestión. Los datos del certificado de un curso con código los rige SENCE.",
+          "Tampoco es el código SENCE. La certificación es de tu organismo; el [código SENCE](/recursos/codigo-sence-curso) se pide curso por curso.",
+          "Y no es un manual para guardar en un cajón. Lo que se audita es que los procedimientos se usen, y eso solo se demuestra con registros reales de cursos dictados.",
         ],
       },
       {
@@ -3293,28 +3140,16 @@ export const RESOURCE_ARTICLES: ResourceArticle[] = [
         title: "Los registros: donde se nota si el sistema funciona",
         paragraphs: [
           "La norma pide documentar la realización del servicio de capacitación. En la práctica, eso se ve en los registros de cada curso: el programa, el relator, la [asistencia](/recursos/registro-de-asistencia-cursos-sence), la evaluación, la satisfacción de los participantes y el certificado entregado.",
-          "Es también donde más se traban los OTEC, porque esos registros suelen vivir en carpetas distintas, en papel o en PDFs sueltos. Cuando llega una auditoría, armar la evidencia de un curso de hace un año puede tomar días.",
+          "Acá es donde más se traban los OTEC. Esos registros suelen vivir en carpetas distintas, en papel o en PDFs sueltos, y cuando llega una auditoría, armar la evidencia de un curso de hace un año puede tomar días.",
         ],
       },
       {
         id: "donde-encaja-micert",
-        title: "Dónde encaja MiCert",
+        title: "Dónde encaja MiCert (y dónde no)",
         paragraphs: [
-          "MiCert no certifica la NCh 2728 ni reemplaza el sistema de gestión del OTEC. Lo que hace es ordenar dos registros que se revisan seguido.",
-          "Los certificados de [tus cursos](/cursos) salen con un código único y un QR, y quedan registrados: qué se emitió, a quién y cuándo. No se borran: si hay un error, se anulan y queda el historial. Con [Actividades](/actividades), además, registras la asistencia y una encuesta de satisfacción anónima por clase, con un informe en PDF con folio.",
-          "Eso no sustituye ningún requisito de la norma. Hace más fácil mostrar la evidencia cuando te la piden.",
-        ],
-      },
-      {
-        id: "fuentes",
-        title: "Fuentes",
-        bullets: [
-          { lead: "INN,", text: "ficha de la norma NCh2728:2015, Organismos técnicos de capacitación – Requisitos, en su tienda en línea." },
-          { lead: "INN,", text: "programa del taller Sistema de gestión para organismos técnicos de capacitación (mayo de 2022)." },
-          { lead: "SENCE,", text: "manual del sistema RUDO para el registro de OTEC." },
-        ],
-        paragraphs: [
-          "Esta guía es informativa y no constituye asesoría de certificación. Los requisitos de la norma deben revisarse en su texto oficial del INN y con el organismo certificador.",
+          "Seamos claros: MiCert no certifica la NCh 2728 ni reemplaza el sistema de gestión de tu OTEC. Ese camino hay que recorrerlo con un organismo certificador.",
+          "Lo que sí hace es ordenar dos registros que se revisan seguido. Los certificados de [tus cursos](/cursos) salen con un código único y un QR, y quedan registrados: qué se emitió, a quién y cuándo. No se borran: si hay un error, se anulan y queda el historial. Con [Actividades](/actividades), además, registras la asistencia y una encuesta de satisfacción anónima por clase, con un informe en PDF con folio. No sustituye ningún requisito de la norma; hace más fácil mostrar la evidencia cuando te la piden.",
+          "Nota: esta guía es informativa y no constituye asesoría de certificación. Se basa en la ficha de la NCh2728:2015 del INN, el programa de su taller sobre el sistema de gestión para OTEC (2022) y el manual del sistema RUDO de SENCE. Los requisitos deben revisarse en el texto oficial de la norma y con tu organismo certificador.",
         ],
       },
       {
@@ -3367,7 +3202,7 @@ export const RESOURCE_ARTICLES: ResourceArticle[] = [
     title:
       "Certificado de participación: qué es, cuándo corresponde y qué debe decir",
     excerpt:
-      "El certificado de participación acredita que alguien tomó parte en un curso, taller o jornada, no que aprobó una evaluación. Te explicamos cuándo conviene emitirlo, en qué se diferencia del de aprobación y del de asistencia, y qué datos debe llevar.",
+      "Un participante que no aprobó te pide igual un certificado. ¿Le corresponde uno de participación? Te explicamos qué acredita, en qué se diferencia del de aprobación y del de asistencia, y qué datos tiene que llevar.",
     author: "Equipo MiCert",
     date: "27 de diciembre de 2026",
     dateISO: "2026-12-27",
@@ -3381,18 +3216,18 @@ export const RESOURCE_ARTICLES: ResourceArticle[] = [
       "Qué acredita un certificado de participación, en qué se diferencia del de aprobación y del de asistencia, cuándo lo emite un OTEC y qué datos debe incluir.",
     sections: [
       {
-        id: "respuesta-corta",
-        title: "Respuesta corta",
+        id: "que-acredita",
+        title: "Qué acredita un certificado de participación",
         paragraphs: [
           "Un certificado de participación acredita que una persona tomó parte en una actividad de capacitación, como un curso, un taller o una jornada. No acredita que haya rendido ni aprobado una evaluación.",
-          "En Chile no hay una definición legal única para este tipo de certificado, así que su valor depende de que diga con claridad qué pasó y de que se pueda verificar. En los cursos con franquicia SENCE, el certificado que se emite desde la plataforma de SENCE, llamada GCA, es de asistencia; el de participación es un documento propio del OTEC.",
+          "En Chile no hay una definición legal única para este tipo de certificado, así que su valor depende de dos cosas: que diga con claridad qué pasó y que se pueda verificar. En los cursos con franquicia SENCE, el certificado que se emite desde la plataforma de SENCE, llamada GCA, es de asistencia. El de participación es un documento propio de tu OTEC.",
         ],
       },
       {
         id: "cuando-corresponde",
-        title: "Cuándo corresponde un certificado de participación",
+        title: "Cuándo corresponde",
         intro:
-          "Estos son los casos más comunes en un OTEC. Reflejan el uso habitual, no una norma:",
+          "Estos son los casos más comunes. Reflejan el uso habitual, no una norma:",
         table: {
           headers: ["Situación", "Certificado que suele corresponder"],
           rows: [
@@ -3406,7 +3241,7 @@ export const RESOURCE_ARTICLES: ResourceArticle[] = [
             ],
             [
               "Curso con evaluación, no aprobada o no rendida",
-              "Participación, si el OTEC lo ofrece, o ninguno",
+              "Participación, si tu OTEC lo ofrece, o ninguno",
             ],
             [
               "Relator, expositor o panelista de una jornada",
@@ -3426,41 +3261,28 @@ export const RESOURCE_ARTICLES: ResourceArticle[] = [
         id: "participacion-asistencia-aprobacion",
         title: "Participación, asistencia y aprobación: la diferencia que importa",
         paragraphs: [
-          "Quien lee un certificado lo toma literal. Un certificado de aprobación dice que hubo una evaluación y que se superó. Uno de asistencia dice que la persona estuvo presente. Uno de participación dice que tomó parte, a menudo con trabajo propio, como ejercicios, una práctica o una exposición.",
-          "El error que sí tiene consecuencias es emitir un certificado de aprobación cuando no hubo evaluación, o cuando el participante no la aprobó. Cuando una empresa mandante o un revisor descubre eso, pierde valor ese certificado y los demás que emitió el mismo OTEC.",
-          "En un curso con franquicia tributaria, además, SENCE exige al menos 75% de asistencia para que el participante quede franquiciado. Lo explicamos en la guía sobre [registro de asistencia](/recursos/registro-de-asistencia-cursos-sence). Para charlas y webinars, tenemos una guía aparte sobre el [certificado de asistencia a un webinar](/recursos/certificados-asistencia-webinar).",
+          "Quien lee un certificado lo toma literal. Uno de aprobación dice que hubo una evaluación y que se superó. Uno de asistencia dice que la persona estuvo presente. Uno de participación dice que tomó parte, a menudo con trabajo propio, como ejercicios, una práctica o una exposición.",
+          "El error que sí tiene consecuencias es emitir un certificado de aprobación cuando no hubo evaluación, o cuando el participante no la aprobó. El día que una empresa mandante lo descubre, no pierde valor solo ese certificado: pierden valor los demás que emitió tu OTEC.",
+          "En un curso con franquicia tributaria, además, SENCE exige al menos 75% de asistencia para que el participante quede franquiciado. Lo explicamos en la guía sobre [registro de asistencia](/recursos/registro-de-asistencia-cursos-sence). Y si lo tuyo son charlas y webinars, tenemos una guía aparte sobre el [certificado de asistencia a un webinar](/recursos/certificados-asistencia-webinar).",
         ],
       },
       {
         id: "que-debe-decir",
         title: "Qué debe decir un certificado de participación",
-        table: {
-          headers: ["Dato", "¿Lo incluyes?", "Detalle"],
-          rows: [
-            ["Nombre completo del participante", "Siempre", "Tal como figura en la inscripción."],
-            ["RUT o pasaporte", "Recomendado", "Evita confusiones entre personas con el mismo nombre."],
-            ["Tipo de certificado", "Siempre", "Que diga \"de participación\" de forma explícita."],
-            ["Nombre de la actividad", "Siempre", "El mismo del programa o de la cotización."],
-            ["Horas", "Siempre", "Las reales. Si el curso tiene código SENCE, las mismas que quedaron inscritas."],
-            ["Fechas", "Siempre", "De inicio y de término."],
-            ["Rol", "Si corresponde", "Relator, expositor o panelista, cuando no es un participante común."],
-            ["OTEC emisor", "Siempre", "Con su razón social o el nombre con que se presenta."],
-            ["Firma", "Recomendado", "De quien responde por la actividad."],
-            ["Código o QR de verificación", "Recomendado", "Permite comprobarlo sin escribirle al OTEC."],
-          ],
-        },
         paragraphs: [
+          "Siempre: el nombre completo del participante, tal como figura en la inscripción; que diga \"de participación\" de forma explícita; el nombre de la actividad, el mismo del programa o la cotización; las horas reales y las fechas de inicio y término; y tu OTEC como emisor. Si el curso tiene código SENCE, las horas deberían ser las mismas que quedaron inscritas.",
+          "Cuando corresponde, el rol: un relator, un expositor o un panelista no es un participante común, y su certificado debería decirlo. Y es recomendable sumar el RUT o pasaporte, para evitar confusiones entre personas con el mismo nombre, la firma de quien responde por la actividad y un código o QR que permita comprobarlo sin escribirte.",
           "Lo que no lleva: nota, porcentaje de aprobación ni la palabra \"aprobado\". Si tu plantilla de cursos trae esos campos, usa una plantilla aparte para participación.",
         ],
       },
       {
         id: "errores-frecuentes",
         title: "Errores frecuentes",
-        bullets: [
-          { lead: "Usar la misma plantilla que el de aprobación.", text: "Si solo cambia una palabra, nadie la ve. El tipo de certificado debe leerse a primera vista." },
-          { lead: "Inflar las horas.", text: "Un taller de 6 horas no es de 8. Las horas se comparan con el programa." },
-          { lead: "Omitir el rol.", text: "Un relator que recibe el mismo certificado que los participantes queda mal representado." },
-          { lead: "Entregarlo en un PDF editable sin verificación.", text: "Un PDF se puede editar. Sin un código o un QR que lleve a una página del OTEC, quien lo recibe no tiene cómo comprobarlo." },
+        paragraphs: [
+          "Usar la misma plantilla que el de aprobación y cambiar una sola palabra. Nadie la ve. El tipo de certificado tiene que leerse a primera vista.",
+          "Inflar las horas. Un taller de 6 horas no es de 8, y las horas se comparan con el programa.",
+          "Omitir el rol. Un relator que recibe el mismo certificado que los participantes queda mal representado.",
+          "Entregarlo en un PDF editable sin verificación. Un PDF se puede editar en pocos clics, y sin un código o un QR que lleve a una página de tu OTEC, quien lo recibe no tiene cómo comprobarlo.",
         ],
       },
       {
@@ -3468,14 +3290,14 @@ export const RESOURCE_ARTICLES: ResourceArticle[] = [
         title: "¿Qué validez tiene un certificado de participación?",
         paragraphs: [
           "Acredita participación. No acredita competencias ni aprobación, y no debería presentarse como si lo hiciera.",
-          "Lo que le da peso es quién lo emite y si se puede comprobar. Un certificado con un QR que lleva a una página de verificación del OTEC, con los datos del curso, se puede confirmar en segundos por una empresa, un empleador o una comisión que revisa antecedentes.",
+          "Lo que le da peso es quién lo emite y si se puede comprobar. Un certificado con un QR que lleva a una página de verificación de tu OTEC, con los datos del curso, se confirma en segundos por una empresa, un empleador o una comisión que revisa antecedentes.",
         ],
       },
       {
-        id: "como-emitirlo",
-        title: "Cómo emitirlo para todo un grupo",
+        id: "donde-encaja-micert",
+        title: "Dónde encaja MiCert",
         paragraphs: [
-          "Con cinco participantes se puede hacer a mano. Con un curso de 40, o con varios cursos al mes, conviene emitir desde la misma planilla del curso: una fila por persona, con nombre, RUT, correo y, si separas tipos, una columna con el certificado que le corresponde. Lo explicamos paso a paso en [cómo emitir certificados masivos desde Excel](/recursos/emitir-certificados-masivos-excel).",
+          "Con cinco participantes se puede hacer a mano. Con un curso de 40, o con varios cursos al mes, conviene emitir desde la misma planilla del curso: una fila por persona, con nombre, RUT y correo. Si separas tipos de certificado, una planilla por tipo. Lo explicamos paso a paso en [cómo emitir certificados masivos desde Excel](/recursos/emitir-certificados-masivos-excel).",
           "En MiCert defines tus plantillas en el editor, con tus logos y firmas, y usas una para cada tipo de certificado. Cargas el Excel del curso y cada certificado sale con su código único y un QR que lleva a su página de verificación pública. El envío a los participantes se hace por correo desde la misma plataforma. Más detalle en la página de [certificados para cursos](/cursos).",
         ],
       },
@@ -3506,7 +3328,7 @@ export const RESOURCE_ARTICLES: ResourceArticle[] = [
           {
             question: "¿Se puede entregar un certificado de participación a quien reprobó un curso?",
             answer:
-              "Depende de la política del OTEC. Si lo ofrece, conviene que esté escrito en el programa y que el certificado diga participación, no aprobación.",
+              "Depende de la política de tu OTEC. Si lo ofreces, conviene que esté escrito en el programa y que el certificado diga participación, no aprobación.",
           },
           {
             question: "¿Un certificado de participación sirve para la franquicia tributaria SENCE?",
