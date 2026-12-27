@@ -64,6 +64,9 @@ export type ResourceArticle = {
   author: string;
   date: string;
   dateISO: string;
+  // Fecha de la última revisión del contenido (AAAA-MM-DD). Solo si el
+  // artículo se actualizó después de publicarse.
+  updatedISO?: string;
   featured?: boolean;
   relatedSlugs?: string[];
   metaTitle: string;
@@ -2952,4 +2955,10 @@ export function getCategoryPageParams() {
       n: String(index + 2),
     }));
   });
+}
+
+// Última fecha en que cambió el artículo: la de su revisión, si la tiene, o
+// la de publicación.
+export function articleModifiedISO(article: ResourceArticle) {
+  return article.updatedISO ?? article.dateISO;
 }

@@ -356,7 +356,7 @@
 .article-deck{font-size:16px;line-height:1.6;color:var(--muted);margin:0}
 
 .article-byline-row{display:flex;align-items:center;justify-content:flex-start;padding:18px 0 40px;border-top:1px solid var(--line);margin-bottom:0}
-.article-byline-meta{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--faint);letter-spacing:.01em}
+.article-byline-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--faint);letter-spacing:.01em}
 .article-byline-meta time{white-space:nowrap}
 
 .article-layout{display:grid;grid-template-columns:180px minmax(0,640px);gap:48px;align-items:start;padding-bottom:72px;overflow:visible}
