@@ -2807,8 +2807,8 @@ export const RESOURCE_ARTICLES: ResourceArticle[] = [
     excerpt:
       "Si una empresa te pregunta si tu curso tiene código SENCE, en realidad te está preguntando si puede pagarlo con la franquicia tributaria. Te explicamos qué es el código, cómo se solicita, por qué una solicitud queda observada y cuánto dura.",
     author: "Equipo MiCert",
-    date: "27 de diciembre de 2026",
-    dateISO: "2026-12-27",
+    date: "28 de diciembre de 2026",
+    dateISO: "2026-12-28",
     featured: false,
     relatedSlugs: [
       "rudo-sence-como-usar-registro-otec",
@@ -2945,8 +2945,8 @@ export const RESOURCE_ARTICLES: ResourceArticle[] = [
     excerpt:
       "En un curso con franquicia tributaria, la asistencia no se anota en una hoja: se marca con huella en el Libro de Clases Electrónico o con ClaveÚnica en la plataforma e-learning. Te explicamos cada caso, qué pasa con el 75% y cómo registrar la asistencia en los cursos que no tienen código.",
     author: "Equipo MiCert",
-    date: "27 de diciembre de 2026",
-    dateISO: "2026-12-27",
+    date: "28 de diciembre de 2026",
+    dateISO: "2026-12-28",
     featured: false,
     relatedSlugs: [
       "codigo-sence-curso",
@@ -3060,8 +3060,8 @@ export const RESOURCE_ARTICLES: ResourceArticle[] = [
     excerpt:
       "Todo OTEC ha escuchado de la NCh 2728, pero pocos han leído qué pide en realidad. Te explicamos qué es la norma, cómo se organiza, cómo se certifica, qué relación tiene con SENCE y qué no es.",
     author: "Equipo MiCert",
-    date: "27 de diciembre de 2026",
-    dateISO: "2026-12-27",
+    date: "28 de diciembre de 2026",
+    dateISO: "2026-12-28",
     featured: false,
     relatedSlugs: [
       "requisitos-formar-otec-chile",
@@ -3207,8 +3207,8 @@ export const RESOURCE_ARTICLES: ResourceArticle[] = [
     excerpt:
       "Un participante que no aprobó te pide igual un certificado. ¿Le corresponde uno de participación? Te explicamos qué acredita, en qué se diferencia del de aprobación y del de asistencia, y qué datos tiene que llevar.",
     author: "Equipo MiCert",
-    date: "27 de diciembre de 2026",
-    dateISO: "2026-12-27",
+    date: "28 de diciembre de 2026",
+    dateISO: "2026-12-28",
     featured: false,
     relatedSlugs: [
       "certificados-asistencia-webinar",
